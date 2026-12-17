@@ -2,11 +2,17 @@ import styles from "../../styles/modules/Navigation.module.css";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
-import SphereShape from "../utils/Sphere";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+const SphereCanvas = lazy(() => import("./SphereCanvas"));
 
 const Navigation = ({ mouseClick, mouseLeave, isOpen }) => {
+  // Don't create the WebGL context until the menu is first opened.
+  const [hasOpened, setHasOpened] = useState(false);
+  useEffect(() => {
+    if (isOpen) setHasOpened(true);
+  }, [isOpen]);
+
   const handleClick = () => {
     setTimeout(() => {
       mouseClick();
@@ -46,19 +52,15 @@ const Navigation = ({ mouseClick, mouseLeave, isOpen }) => {
         initial="initial"
         animate={isOpen ? "animate" : "initial"}
       >
-        <Canvas
-          className="canvas"
-          dpr={[1, 1.5]}
-          style={{ width: "100%", height: "100%", display: "block" }}
-          camera={{
-            position: [0, 0, -10],
-          }}
-        >
-          <OrbitControls enableZoom={false} />
-          <directionalLight />
-          <pointLight position={[-30, 0, -30]} power={10.0} />
-          <SphereShape />
-        </Canvas>
+        {hasOpened && (
+          <Suspense fallback={null}>
+            <SphereCanvas
+              active={isOpen}
+              className="canvas"
+              style={{ width: "100%", height: "100%", display: "block" }}
+            />
+          </Suspense>
+        )}
       </motion.div>
       <div className={styles["links-container"]}>
         <motion.ul

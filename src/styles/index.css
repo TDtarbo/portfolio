@@ -2,27 +2,27 @@
 
 @font-face {
   font-family: "Biotif-Regular";
-  src: url("/portfolio/fonts/Biotif-Regular.ttf");
+  src: url("/portfolio/fonts/Biotif-Regular.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Biotif-Bold";
-  src: url("/portfolio/fonts/Biotif-Bold.ttf");
+  src: url("/portfolio/fonts/Biotif-Bold.woff2") format("woff2");
+  font-display: swap;
 }
 
+/* Intentionally uses the Bold file: the design was built around it. */
 @font-face {
   font-family: "Biotif-ExtraBold";
-  src: url("/portfolio/fonts/Biotif-Bold.ttf");
+  src: url("/portfolio/fonts/Biotif-Bold.woff2") format("woff2");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "SourceCodePro-Light";
-  src: url("/portfolio/fonts/SourceCodePro-Light.ttf");
-}
-
-@font-face {
-  font-family: "SourceCodePro-Light";
-  src: url("/portfolio/fonts/SourceCodePro-Light.ttf");
+  src: url("/portfolio/fonts/SourceCodePro-Light.woff2") format("woff2");
+  font-display: swap;
 }
 
 :root {
@@ -64,6 +64,13 @@ main {
     overflow-x: hidden;
   }
 
+  .cursor {
+    display: none;
+  }
+}
+
+/* No custom cursor on touch screens of any size. */
+@media (pointer: coarse) {
   .cursor {
     display: none;
   }

@@ -28,7 +28,7 @@ const Transition = (OgComponent) => {
             flexDirection: "column",
           }}
         >
-          <img className="preloader-logo" src={logo} />
+          <img className="preloader-logo" src={logo} alt="" />
           <p style={{ marginTop: 20, color: "white" }}>&lt;DevThilina/&gt;</p>
         </div>
       </motion.div>

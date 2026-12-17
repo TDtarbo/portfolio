@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
+import usePageTitle from "../hooks/usePageTitle";
 import { Link } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import Transition from "../components/utils/Transitions";
 import { MenuBtnContext } from "../contexts/MenuBtnContext";
-import profilePhoto from "../assets/profile/prof_v2.png";
+import profilePhoto from "../assets/profile/prof_v2.webp";
 import styles from "./about.module.css";
 
 const strengths = [
@@ -32,6 +33,7 @@ const technologies = [
 ];
 
 const About = () => {
+  usePageTitle("About");
   const { isOpen } = useContext(MenuBtnContext);
 
   useEffect(() => {
@@ -54,7 +56,12 @@ const About = () => {
 
       <section className={styles.profileSection}>
         <div className={styles.photoFrame}>
-          <img src={profilePhoto} alt="Thilina" />
+          <img
+            loading="lazy"
+            decoding="async"
+            src={profilePhoto}
+            alt="Thilina"
+          />
         </div>
         <div className={styles.profileCopy}>
           <p className={styles.eyebrow}>A little context</p>

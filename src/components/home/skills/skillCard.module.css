@@ -1,10 +1,13 @@
 .card {
-  height: 500px;
+  height: 400px;
   width: 400px;
   overflow: hidden;
   background-size: cover;
   background: linear-gradient(45deg, #0d0d0d, #131313, #171717);
   transition: 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .card:hover {
@@ -17,14 +20,15 @@
   width: 200px;
   height: 200px;
   object-fit: cover;
-  margin: 50px;
+  margin: 50px 0 35px;
 }
 
 .card-title {
   color: white;
   font-weight: 100;
   font-size: 30px;
-  padding: 0 50px 0 50px;
+  padding: 0;
+  text-align: center;
 }
 
 .card-description {

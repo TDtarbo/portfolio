@@ -1,20 +1,21 @@
 import { useContext, useEffect, useState } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
 import { AnimatedText } from "../../components/utils/CustomAnimatation";
-import HeaderImage from "../../assets/projects/getaway-driver/gd01.png";
-import CharacterImage from "../../assets/projects/getaway-driver/gd002.png";
-import GalleryImage03 from "../../assets/projects/getaway-driver/gd003.png";
-import GalleryImage04 from "../../assets/projects/getaway-driver/gd004.png";
-import GalleryImage05 from "../../assets/projects/getaway-driver/gd005.png";
-import GalleryImage06 from "../../assets/projects/getaway-driver/gd006.png";
-import GalleryImage07 from "../../assets/projects/getaway-driver/gd007.png";
-import GarageImage from "../../assets/projects/getaway-driver/gd008.png";
-import GameSceneImage from "../../assets/projects/getaway-driver/gd009.png";
-import WeaponModelsImage from "../../assets/projects/getaway-driver/gd010.png";
-import CarModelsImage from "../../assets/projects/getaway-driver/gd011.png";
+import HeaderImage from "../../assets/projects/getaway-driver/gd01.webp";
+import CharacterImage from "../../assets/projects/getaway-driver/gd002.webp";
+import GalleryImage03 from "../../assets/projects/getaway-driver/gd003.webp";
+import GalleryImage04 from "../../assets/projects/getaway-driver/gd004.webp";
+import GalleryImage05 from "../../assets/projects/getaway-driver/gd005.webp";
+import GalleryImage06 from "../../assets/projects/getaway-driver/gd006.webp";
+import GalleryImage07 from "../../assets/projects/getaway-driver/gd007.webp";
+import GarageImage from "../../assets/projects/getaway-driver/gd008.webp";
+import GameSceneImage from "../../assets/projects/getaway-driver/gd009.webp";
+import WeaponModelsImage from "../../assets/projects/getaway-driver/gd010.webp";
+import CarModelsImage from "../../assets/projects/getaway-driver/gd011.webp";
 import styles from "./project.module.css";
 
 const systems = [
@@ -56,6 +57,7 @@ const reveal = {
 };
 
 const GetawayDriver = () => {
+  usePageTitle("Getaway Driver");
   const { isOpen } = useContext(MenuBtnContext);
   const [activeGalleryImage, setActiveGalleryImage] = useState(0);
   const [activeVisualSlot, setActiveVisualSlot] = useState(0);
@@ -154,6 +156,8 @@ const GetawayDriver = () => {
         </div>
         <figure className={styles.characterFrame}>
           <img
+            loading="lazy"
+            decoding="async"
             src={CharacterImage}
             alt="Getaway Driver character holding a pistol"
           />
@@ -175,7 +179,12 @@ const GetawayDriver = () => {
           >
             {galleryImages.map(([image, label]) => (
               <figure className={styles.gallerySlide} key={label}>
-                <img src={image} alt={`Getaway Driver ${label}`} />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={image}
+                  alt={`Getaway Driver ${label}`}
+                />
                 <figcaption>{label}</figcaption>
               </figure>
             ))}
@@ -249,7 +258,7 @@ const GetawayDriver = () => {
               role="button"
               aria-label={`Expand ${title}`}
             >
-              <img src={image} alt={title} />
+              <img loading="lazy" decoding="async" src={image} alt={title} />
               <div>
                 <span>{number}</span>
                 <p>{title}</p>
@@ -307,4 +316,5 @@ const GetawayDriver = () => {
   );
 };
 
-export default Transition(GetawayDriver);
+const GetawayDriverWithTransition = Transition(GetawayDriver);
+export default GetawayDriverWithTransition;

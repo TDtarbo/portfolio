@@ -6,15 +6,18 @@ import Navigation from "./Navigation";
 import { CursorContext } from "../../contexts/CursorContext";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
 
-const Header = () => {
-  console.log("Header rendered");
+// Project pages that recolour the header to match their design.
+const PAGE_THEMES = {
+  "/mywork/Ayurra-Herbal": "header-wrapper-ayurra",
+  "/mywork/Getaway-Driver": "header-wrapper-getaway",
+  "/mywork/React-Alert": "header-wrapper-react-alert",
+};
 
+const Header = () => {
   const { cursorVariant, setCursorVariant } = useContext(CursorContext);
   const { isOpen, setIsOpen } = useContext(MenuBtnContext);
   const location = useLocation();
-  const isAyurraPage = location.pathname === "/mywork/Ayurra-Herbal";
-  const isGetawayPage = location.pathname === "/mywork/Getaway-Driver";
-  const isReactAlertPage = location.pathname === "/mywork/React-Alert";
+  const pageTheme = PAGE_THEMES[location.pathname];
   const [scrollDirection, setScrollDirection] = useState("top");
 
   useEffect(() => {
@@ -66,6 +69,18 @@ const Header = () => {
     setIsOpen(!isOpen);
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setCursorVariant("default");
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, setIsOpen, setCursorVariant]);
+
   return (
     <>
       <div
@@ -83,9 +98,7 @@ const Header = () => {
       <header
         className={`
           ${styles["header-wrapper"]} 
-          ${isAyurraPage ? styles["header-wrapper-ayurra"] : ""}
-          ${isGetawayPage ? styles["header-wrapper-getaway"] : ""}
-          ${isReactAlertPage ? styles["header-wrapper-react-alert"] : ""}
+          ${pageTheme ? styles[pageTheme] : ""}
           ${isOpen ? styles.open : ""}
           ${
             scrollDirection === "down"
@@ -110,6 +123,7 @@ const Header = () => {
           <div className={styles["logo-container"]}>
             <img
               src={logo}
+              alt=""
               className={`
                 ${styles.logo} 
                 ${isOpen ? styles["logo-open"] : ""}
@@ -135,7 +149,10 @@ const Header = () => {
             </span>
           </div>
 
-          <div
+          <button
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             onMouseEnter={mouseEnter}
             onMouseLeave={mouseLeave}
             onClick={handleToggle}
@@ -146,7 +163,7 @@ const Header = () => {
             <span></span>
             <span></span>
             <span></span>
-          </div>
+          </button>
         </div>
       </header>
     </>

@@ -1,9 +1,9 @@
 import styles from "./workSection.module.css";
 
-import proj01 from "../../../assets/projects/thumbnails/proj01.png";
-import proj04 from "../../../assets/projects/thumbnails/proj04.png";
-import proj05 from "../../../assets/projects/thumbnails/proj05.png";
-import alertThumb from "../../../assets/projects/react_alert/ra001.png";
+import proj01 from "../../../assets/projects/thumbnails/proj01.webp";
+import proj04 from "../../../assets/projects/thumbnails/proj04.webp";
+import proj05 from "../../../assets/projects/thumbnails/proj05.webp";
+import alertThumb from "../../../assets/projects/react_alert/ra001.webp";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -51,7 +51,13 @@ const WorkSection = () => {
         <div className={styles["div1"]}>
           <div className={styles["project"]}>
             <div className={styles["image-container"]}>
-              <img src={proj04} className={styles["project-image"]} />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={proj04}
+                className={styles["project-image"]}
+                alt="Getaway Driver: Car Chase game"
+              />
               <Link
                 to="/mywork/Getaway-Driver"
                 className={styles["overlay-text"]}
@@ -69,6 +75,8 @@ const WorkSection = () => {
           <div className={styles["project"]}>
             <div className={styles["image-container"]}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={proj05}
                 className={styles["project-image"]}
                 alt="Ayurra Herbal storefront"
@@ -101,6 +109,8 @@ const WorkSection = () => {
           <div className={styles["project"]}>
             <div className={styles["image-container"]}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={alertThumb}
                 className={styles["project-image"]}
                 alt="React Alert npm package"
@@ -119,6 +129,8 @@ const WorkSection = () => {
           <div className={styles["project"]}>
             <div className={styles["image-container"]}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={proj01}
                 className={styles["project-image"]}
                 alt="LearnUP study planner app"

@@ -8,52 +8,63 @@ import react from "../../../assets/technologies/react-logo.png";
 import html from "../../../assets/technologies/css-logo.png";
 import node from "../../../assets/technologies/node-logo.png";
 import android from "../../../assets/technologies/android-logo.png";
-import mysql from "../../../assets/technologies/mysql-logo.png";
+import mysql from "../../../assets/technologies/mysql-logo.webp";
 import javascript from "../../../assets/technologies/javascript-logo.png";
 import php from "../../../assets/technologies/php-logo.png";
+import nextjs from "../../../assets/technologies/nextjs-logo.png";
+import unity from "../../../assets/technologies/unity-logo.png";
+import csharp from "../../../assets/technologies/csharp-logo.webp";
 
 const cards = [
   {
-    url: react,
-    title: "React",
-    description: "Title 1",
+    url: unity,
+    title: "Unity",
     id: 1,
   },
   {
-    url: html,
-    title: "HTML & CSS",
-    description: "Title 1",
+    url: csharp,
+    title: "C#",
     id: 2,
   },
   {
-    url: node,
-    title: "Node.Js",
-    description: "Title 1",
+    url: nextjs,
+    title: "Next.js",
     id: 3,
+  },
+  {
+    url: react,
+    title: "React",
+    id: 4,
   },
   {
     url: android,
     title: "Android",
-    description: "Title 1",
-    id: 4,
+    id: 5,
   },
   {
-    url: mysql,
-    title: "MySQL",
-    description: "Title 1",
-    id: 5,
+    url: html,
+    title: "HTML & CSS",
+    id: 6,
   },
   {
     url: javascript,
     title: "JavaScript",
-    description: "Title 1",
-    id: 6,
+    id: 7,
+  },
+  {
+    url: node,
+    title: "Node.js",
+    id: 8,
   },
   {
     url: php,
     title: "PHP",
-    description: "Title 1",
-    id: 7,
+    id: 9,
+  },
+  {
+    url: mysql,
+    title: "MySQL",
+    id: 10,
   },
 ];
 

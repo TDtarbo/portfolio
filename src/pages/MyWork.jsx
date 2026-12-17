@@ -1,13 +1,13 @@
 import { useContext, useEffect } from "react";
+import usePageTitle from "../hooks/usePageTitle";
 import styles from "../components/home/Home.module.css";
 import Transition from "../components/utils/Transitions";
 import { MenuBtnContext } from "../contexts/MenuBtnContext";
 import WorkSection from "../components/mywork/WorkSection";
 
 const MyWork = () => {
+  usePageTitle("My Work");
   const { isOpen } = useContext(MenuBtnContext);
-
-  console.log("Home page rendered");
 
   useEffect(() => {
     window.scrollTo(0, 0);

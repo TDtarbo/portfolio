@@ -1,14 +1,15 @@
 import { useContext, useEffect, useState } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
-import HeroImage from "../../assets/projects/ayuura/ah001.png";
-import ProductImage from "../../assets/projects/ayuura/ah002.png";
-import ScreenImage003 from "../../assets/projects/ayuura/ah003.png";
-import ScreenImage004 from "../../assets/projects/ayuura/ah004.png";
-import ScreenImage005 from "../../assets/projects/ayuura/ah005.png";
-import ScreenImage006 from "../../assets/projects/ayuura/ah006.png";
+import HeroImage from "../../assets/projects/ayuura/ah001.webp";
+import ProductImage from "../../assets/projects/ayuura/ah002.webp";
+import ScreenImage003 from "../../assets/projects/ayuura/ah003.webp";
+import ScreenImage004 from "../../assets/projects/ayuura/ah004.webp";
+import ScreenImage005 from "../../assets/projects/ayuura/ah005.webp";
+import ScreenImage006 from "../../assets/projects/ayuura/ah006.webp";
 import styles from "./ayurraHerbal.module.css";
 
 const gallerySlots = [
@@ -19,6 +20,7 @@ const gallerySlots = [
 ];
 
 const AyurraHerbal = () => {
+  usePageTitle("Ayurra Herbal");
   const { isOpen } = useContext(MenuBtnContext);
   const [activeScreen, setActiveScreen] = useState(0);
 
@@ -90,7 +92,12 @@ const AyurraHerbal = () => {
       </section>
 
       <div className={styles.sectionBridge} aria-hidden="true">
-        <img src={ProductImage} alt="" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={ProductImage}
+          alt="Ayurra Herbal product page"
+        />
       </div>
 
       <section className={styles.principlesSection}>
@@ -172,7 +179,12 @@ const AyurraHerbal = () => {
             key={activeScreenData[1]}
             className={`${styles.gallerySlot} ${styles.gallerySlotActive}`}
           >
-            <img src={activeScreenData[0]} alt={activeScreenData[1]} />
+            <img
+              loading="lazy"
+              decoding="async"
+              src={activeScreenData[0]}
+              alt={activeScreenData[1]}
+            />
             <span>0{activeScreen + 1}</span>
             <figcaption>
               <strong>{activeScreenData[1]}</strong>
@@ -195,7 +207,12 @@ const AyurraHerbal = () => {
                   role="button"
                   aria-label={`Expand ${title}`}
                 >
-                  <img src={image} alt={title} />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={image}
+                    alt={title}
+                  />
                   <span>0{index + 1}</span>
                   <figcaption>
                     <strong>{title}</strong>
@@ -272,4 +289,5 @@ const AyurraHerbal = () => {
   );
 };
 
-export default Transition(AyurraHerbal);
+const AyurraHerbalWithTransition = Transition(AyurraHerbal);
+export default AyurraHerbalWithTransition;

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import styles from "./IntroSection.module.css";
-import Profile_Photo from "../../../assets/profile/prof_v2.png";
+import Profile_Photo from "../../../assets/profile/prof_v2.webp";
 
 const services = [
   [
@@ -34,9 +34,11 @@ function IntroSection() {
         <h2>Turning ideas into digital experiences.</h2>
         <div className={styles.photoFrame}>
           <img
+            loading="lazy"
+            decoding="async"
             className={styles.photo}
             src={Profile_Photo}
-            alt="Portrait placeholder"
+            alt="Portrait of Thilina"
           />
         </div>
         <div className={styles.introCopy}>
@@ -71,7 +73,7 @@ function IntroSection() {
         </div>
         <div className={styles.contactItem}>
           <span>Email</span>
-          <p>thilinadilhanw@gmail.com</p>
+          <a href="mailto:thilinadilhanw@gmail.com">thilinadilhanw@gmail.com</a>
         </div>
         <div className={styles.contactItem}>
           <span>Phone</span>

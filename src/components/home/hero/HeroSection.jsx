@@ -1,24 +1,24 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
-import styles from "..//Home.module.css";
-import SphereShape from "../../utils/Sphere";
+import styles from "../Home.module.css";
+
+const SphereCanvas = lazy(() => import("../../utils/SphereCanvas"));
 
 const text = "Digital Marvels.";
 const letters = Array.from(text);
 
-const ResponsiveOrbitControls = () => {
-  const { size } = useThree();
-  const isTouchLayout = size.width <= 900;
-
-  if (isTouchLayout) {
-    return null;
-  }
-
-  return <OrbitControls enableZoom={false} enablePan enableRotate />;
-};
-
 const HeroAnimation = () => {
+  // Stop rendering the sphere once the hero has scrolled out of view.
+  const canvasContainerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsVisible(entry.isIntersecting),
+    );
+    observer.observe(canvasContainerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const container = {
     hidden: { opacity: 0 },
     visible: (i = 1) => ({
@@ -106,13 +106,13 @@ const HeroAnimation = () => {
             Software engineering undergraduate · Full-stack developer
           </p>
         </div>
-        <div className={styles["hero-canvas-container"]}>
-          <Canvas camera={{ position: [0, 0, -10] }}>
-            <ResponsiveOrbitControls />
-            <directionalLight />
-            <pointLight position={[-30, 0, -30]} power={10.0} />
-            <SphereShape />
-          </Canvas>
+        <div
+          ref={canvasContainerRef}
+          className={styles["hero-canvas-container"]}
+        >
+          <Suspense fallback={null}>
+            <SphereCanvas active={isVisible} desktopOnlyControls />
+          </Suspense>
         </div>
       </div>
     </>

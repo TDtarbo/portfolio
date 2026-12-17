@@ -7,7 +7,8 @@ import AnimatedRoutes from "./components/utils/AnimatedRoutes";
 import CursorContextProvider from "./contexts/CursorContext";
 import MenuBtnContextProvider from "./contexts/MenuBtnContext";
 import CustomCursor from "./components/utils/CustomCursor";
-import { ReactLenis } from "@studio-freight/react-lenis";
+import { ReactLenis } from "lenis/react";
+import { MotionConfig } from "framer-motion";
 
 function App() {
   const routerBasename =
@@ -20,7 +21,7 @@ function App() {
     const handleLoad = () => {
       setTimeout(() => {
         setLoading(false);
-      }, 2000);
+      }, 600);
     };
 
     if (document.readyState === "complete") {
@@ -35,11 +36,11 @@ function App() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ReactLenis root>
         {loading ? (
           <div className="preloader">
-            <img className="preloader-logo" src={logo} />
+            <img className="preloader-logo" src={logo} alt="DevThilina logo" />
           </div>
         ) : (
           <>
@@ -55,7 +56,7 @@ function App() {
           </>
         )}
       </ReactLenis>
-    </>
+    </MotionConfig>
   );
 }
 

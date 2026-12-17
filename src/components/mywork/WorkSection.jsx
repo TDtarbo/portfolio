@@ -1,10 +1,10 @@
 import styles from "./workSection.module.css";
-import proj01 from "../../assets/projects/thumbnails/proj01.png";
-import proj02 from "../../assets/projects/thumbnails/proj02.png";
-import proj03 from "../../assets/projects/thumbnails/proj03.png";
-import proj04 from "../../assets/projects/thumbnails/proj04.png";
-import proj05 from "../../assets/projects/thumbnails/proj05.png";
-import alertThumb from "../../assets/projects/react_alert/ra001.png";
+import proj01 from "../../assets/projects/thumbnails/proj01.webp";
+import proj02 from "../../assets/projects/thumbnails/proj02.webp";
+import proj03 from "../../assets/projects/thumbnails/proj03.webp";
+import proj04 from "../../assets/projects/thumbnails/proj04.webp";
+import proj05 from "../../assets/projects/thumbnails/proj05.webp";
+import alertThumb from "../../assets/projects/react_alert/ra001.webp";
 import { Link } from "react-router-dom";
 
 const projects = [
@@ -43,6 +43,8 @@ const WorkSection = () => (
           <div className={styles.project}>
             <div className={styles.imageContainer}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={project.image}
                 className={styles.projectImage}
                 alt={project.title}

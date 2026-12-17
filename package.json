@@ -12,9 +12,9 @@
   "dependencies": {
     "@react-three/drei": "^9.88.5",
     "@react-three/fiber": "^8.15.5",
-    "@studio-freight/react-lenis": "^0.0.36",
     "framer-motion": "^10.16.4",
-    "locomotive-scroll": "^4.1.4",
+    "lenis": "^1.3.31",
+    "prop-types": "^15.8.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.4.3",

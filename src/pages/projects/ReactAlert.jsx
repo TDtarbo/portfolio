@@ -1,9 +1,10 @@
 import { useContext, useEffect, useState } from "react";
+import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
-import PackageImage from "../../assets/projects/react_alert/ra003.png";
+import PackageImage from "../../assets/projects/react_alert/ra003.webp";
 import AlertImage from "../../assets/projects/react_alert/ra002.png";
 import SuccessImage from "../../assets/projects/react_alert/ra004.png";
 import SuccessActionImage from "../../assets/projects/react_alert/ra005.png";
@@ -38,6 +39,7 @@ const reveal = {
 };
 
 const ReactAlert = () => {
+  usePageTitle("React Alert");
   const { isOpen } = useContext(MenuBtnContext);
   const [activeAnimation, setActiveAnimation] = useState("scale");
 
@@ -145,6 +147,8 @@ const ReactAlert = () => {
           >
             <div className={styles.alertCard} key={activeAnimation}>
               <img
+                loading="lazy"
+                decoding="async"
                 className={styles.alertImage}
                 src={AlertImage}
                 alt="Operation successful alert from React Alert"
@@ -216,14 +220,12 @@ sendAlert({
       <section className={styles.screensSection}>
         <div className={styles.sectionHeading}>
           <p className={styles.kicker}>Project screens</p>
-          <p>
-            The alert states supported by the package.
-          </p>
+          <p>The alert states supported by the package.</p>
         </div>
         <div className={styles.screenGrid}>
           {screenSlots.map(([image, label], index) => (
             <figure className={styles.screenSlot} key={label}>
-              <img src={image} alt={label} />
+              <img loading="lazy" decoding="async" src={image} alt={label} />
               <div>
                 <span>0{index + 1}</span>
                 <p>{label}</p>
@@ -264,4 +266,5 @@ sendAlert({
   );
 };
 
-export default Transition(ReactAlert);
+const ReactAlertWithTransition = Transition(ReactAlert);
+export default ReactAlertWithTransition;
