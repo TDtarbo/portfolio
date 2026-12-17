@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import styles from "./IntroSection.module.css";
-import Profile_Photo from "../../../assets/profile/prof_v2.webp";
+import Profile_Photo from "../../../assets/profile/prof_v6.webp";
 
 const services = [
   [

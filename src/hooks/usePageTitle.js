@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "Thilina Dilhan — Full-stack Developer";
+const SITE_NAME = "<DevThilina/>";
 
 // Sets the browser-tab title for the current page.
 export default function usePageTitle(title) {

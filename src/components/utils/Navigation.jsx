@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
 import { lazy, Suspense, useEffect, useState } from "react";
 
-const SphereCanvas = lazy(() => import("./SphereCanvas"));
+const KeyboardScene = lazy(() => import("../three/keyboard/KeyboardScene"));
 
 const Navigation = ({ mouseClick, mouseLeave, isOpen }) => {
   // Don't create the WebGL context until the menu is first opened.
@@ -54,8 +54,9 @@ const Navigation = ({ mouseClick, mouseLeave, isOpen }) => {
       >
         {hasOpened && (
           <Suspense fallback={null}>
-            <SphereCanvas
+            <KeyboardScene
               active={isOpen}
+              layout="menu"
               className="canvas"
               style={{ width: "100%", height: "100%", display: "block" }}
             />

@@ -5,6 +5,20 @@ import logo from "../../assets/brand/logo-small.svg";
 import Navigation from "./Navigation";
 import { CursorContext } from "../../contexts/CursorContext";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
+import { ThemeContext } from "../../contexts/ThemeContext";
+
+const SunIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" />
+  </svg>
+);
 
 // Project pages that recolour the header to match their design.
 const PAGE_THEMES = {
@@ -16,6 +30,7 @@ const PAGE_THEMES = {
 const Header = () => {
   const { cursorVariant, setCursorVariant } = useContext(CursorContext);
   const { isOpen, setIsOpen } = useContext(MenuBtnContext);
+  const { theme, toggleTheme } = useContext(ThemeContext);
   const location = useLocation();
   const pageTheme = PAGE_THEMES[location.pathname];
   const [scrollDirection, setScrollDirection] = useState("top");
@@ -149,21 +164,40 @@ const Header = () => {
             </span>
           </div>
 
-          <button
-            type="button"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-            onClick={handleToggle}
-            className={`
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={`${styles["theme-toggle"]} ${
+                isOpen ? styles["theme-toggle-open"] : ""
+              }`}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              onClick={toggleTheme}
+            >
+              <span key={theme} className={styles["theme-icon"]}>
+                {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              onMouseEnter={mouseEnter}
+              onMouseLeave={mouseLeave}
+              onClick={handleToggle}
+              className={`
             ${styles["hamburger-toggle"]} 
             ${isOpen ? styles["hamburger-toggle-open"] : ""}`}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
       </header>
     </>

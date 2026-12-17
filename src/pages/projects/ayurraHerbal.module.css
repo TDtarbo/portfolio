@@ -6,6 +6,8 @@
   --soft: #ece5d8;
   --ink: #263027;
   --muted: #657064;
+  --rule: rgba(38, 60, 43, 0.35);
+  --rule-strong: rgba(38, 60, 43, 0.45);
   isolation: isolate;
   background: var(--cream);
   color: var(--ink);
@@ -61,7 +63,7 @@
   gap: 18px 30px;
   margin-top: 45px;
   padding-top: 16px;
-  border-top: 1px solid rgba(38, 60, 43, 0.35);
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-family: "SourceCodePro-Light", monospace;
   font-size: 0.68rem;
@@ -74,7 +76,7 @@
   margin-top: 24px;
   padding: 13px 17px;
   background: var(--forest);
-  color: var(--cream);
+  color: #f6f0e6;
   font-family: "Biotif-Bold";
   font-size: 0.95rem;
   text-decoration: none;
@@ -119,7 +121,7 @@
   grid-template-columns: 0.45fr 1fr;
   gap: 12%;
   padding: 150px 0 100px;
-  border-top: 1px solid rgba(38, 60, 43, 0.35);
+  border-top: 1px solid var(--rule);
 }
 .introLabel {
   display: flex;
@@ -275,7 +277,7 @@
   justify-content: space-between;
   gap: 30px;
   align-items: baseline;
-  border-bottom: 1px solid rgba(38, 60, 43, 0.35);
+  border-bottom: 1px solid var(--rule);
   padding-bottom: 22px;
 }
 .galleryHeading > p:last-child {
@@ -305,7 +307,7 @@
   padding: 18px;
   overflow: hidden;
   background: #ddd4c4;
-  border: 1px dashed rgba(38, 60, 43, 0.45);
+  border: 1px dashed var(--rule-strong);
   cursor: pointer;
   transition: transform 0.35s ease;
 }
@@ -376,7 +378,7 @@
   letter-spacing: -0.035em;
 }
 .architectureList {
-  border-top: 1px solid rgba(38, 60, 43, 0.35);
+  border-top: 1px solid var(--rule);
 }
 .architectureList p {
   display: grid;
@@ -384,7 +386,7 @@
   gap: 30px;
   margin: 0;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(38, 60, 43, 0.35);
+  border-bottom: 1px solid var(--rule);
 }
 .architectureList b {
   font-family: "Biotif-Bold";
@@ -397,7 +399,7 @@
 }
 .reflectionSection {
   padding: 130px 0 160px;
-  border-top: 1px solid rgba(38, 60, 43, 0.35);
+  border-top: 1px solid var(--rule);
 }
 .reflectionSection h2 {
   max-width: 720px;
@@ -410,7 +412,7 @@
   display: flex;
   justify-content: space-between;
   padding: 30px 0 45px;
-  border-top: 1px solid rgba(38, 60, 43, 0.35);
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-family: "SourceCodePro-Light", monospace;
   font-size: 0.72rem;
@@ -571,4 +573,19 @@
     flex-direction: column;
     gap: 18px;
   }
+}
+
+/* -------------------------------- dark mode ------------------------------- */
+
+:global([data-theme="dark"]) .page {
+  --cream: #111712;
+  --soft: #19211a;
+  --ink: #ece6da;
+  --muted: #a6b0a3;
+  --rule: rgba(236, 230, 218, 0.2);
+  --rule-strong: rgba(236, 230, 218, 0.3);
+}
+
+:global([data-theme="dark"]) :is(.heroVisual, .gallerySlot) {
+  background: #1d241e;
 }

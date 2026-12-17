@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import Transition from "../components/utils/Transitions";
 import { MenuBtnContext } from "../contexts/MenuBtnContext";
-import profilePhoto from "../assets/profile/prof_v2.webp";
+import profilePhoto from "../assets/profile/prof_v6.webp";
 import styles from "./about.module.css";
 
 const strengths = [

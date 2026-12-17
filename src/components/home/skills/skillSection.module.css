@@ -1,5 +1,5 @@
 .outer-container {
-  background-color: #222222;
+  background-color: var(--panel);
   margin-inline: -150px;
 }
 

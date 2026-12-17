@@ -1,0 +1,404 @@
+/* Full-bleed hero: text on top, the 3D keyboard in the lower part. */
+.hero {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  /* tall enough that terminal output never reaches the keyboard */
+  min-height: max(100svh, 880px);
+  margin-top: -200px; /* cancel the page padding: start at the very top */
+  margin-left: calc(50% - 50vw);
+  padding: 150px 7vw 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * Desktop: the terminal on the left, the title stacked on the
+ * right. Small screens: title, then terminal.
+ */
+.content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "terminal title";
+  align-items: start;
+  column-gap: 4vw;
+  max-width: 1600px;
+  margin: 0 auto;
+  /* the keyboard behind stays clickable; only the controls take the pointer */
+  pointer-events: none;
+}
+
+/* ------------------------------ the headline ------------------------------ */
+
+.title {
+  grid-area: title;
+  text-align: right;
+  font-family: "Biotif-Bold";
+  font-size: clamp(3.4rem, 8vw, 9.5rem);
+  font-weight: normal;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+/* one word per line on desktop */
+.word {
+  display: block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  font-family: inherit;
+  opacity: 0;
+}
+
+.shown {
+  opacity: 1;
+  animation: land 0.35s ease-out;
+}
+
+.accent {
+  color: var(--primary);
+}
+
+@keyframes land {
+  from {
+    transform: scale(1.12) translateY(-4%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.flyLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.flyer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Biotif-Bold";
+  line-height: 1;
+  letter-spacing: -0.045em;
+  will-change: transform, opacity;
+}
+
+/* -------------------------------- terminal -------------------------------- */
+
+.terminal {
+  grid-area: terminal;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 1.2rem;
+  font-family: "SourceCodePro-Light", monospace;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.terminal * {
+  font-family: inherit;
+}
+
+.ready {
+  opacity: 1;
+  transform: none;
+}
+
+/* the terminal window */
+.window {
+  overflow: hidden;
+  border: 1px solid #2f2f33;
+  border-radius: 12px;
+  background: #18181b;
+  box-shadow:
+    0 24px 50px -18px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  pointer-events: auto;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #2a2a2e;
+  background: #222226;
+}
+
+.lights {
+  display: flex;
+  gap: 7px;
+}
+
+.lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3a3a3f;
+}
+
+.lights i:first-child {
+  background: #ff6600;
+}
+
+.windowTitle {
+  flex: 1;
+  color: #8f8a83;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.sound {
+  padding: 2px 8px;
+  border: 1px solid #3a3a3f;
+  border-radius: 5px;
+  background: transparent;
+  color: #8f8a83;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sound:hover,
+.sound:focus-visible {
+  border-color: #6f6a64;
+  color: #f3eee6;
+}
+
+.screen {
+  height: clamp(240px, 36vh, 380px);
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3f transparent;
+}
+
+.screen p {
+  margin-bottom: 4px;
+  color: #b9b3aa;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* the intro and suggestions, written as code comments */
+.screen .comment {
+  margin-bottom: 4px;
+  color: #8a847c;
+}
+
+.screen .intro {
+  color: var(--primary);
+}
+
+.screen .tryLine {
+  margin-bottom: 14px;
+}
+
+.suggestion {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed #6f6a64;
+  background: none;
+  color: #f3eee6;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.history .echo {
+  color: #f3eee6;
+}
+
+.dollar,
+.history .error {
+  color: #ff7a45;
+}
+
+.screen .ok {
+  color: #f3eee6;
+}
+
+.entry {
+  margin-bottom: 10px;
+  animation: printed 0.3s ease-out;
+}
+
+@keyframes printed {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.history .dim {
+  color: #6f6a64;
+}
+
+.link {
+  margin-right: 14px;
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 102, 0, 0.4);
+  pointer-events: auto;
+  transition: border-color 0.2s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--primary);
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #57534e;
+  white-space: pre;
+}
+
+.tabKey {
+  padding: 1px 6px;
+  border: 1px solid #3a3a3f;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: #6f6a64;
+  font-size: 0.65em;
+}
+
+.sound[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 1.05rem;
+}
+
+.user {
+  color: var(--primary);
+}
+
+.path {
+  color: #f3eee6;
+}
+
+.typed {
+  margin-left: 0.6em;
+  color: #f3eee6;
+  white-space: pre;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  background: var(--primary);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------ small screens ----------------------------- */
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-top: -140px;
+    padding: 110px 6vw 0;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "terminal";
+  }
+
+  .title {
+    margin-top: 1rem;
+    text-align: left;
+    font-size: clamp(3.4rem, 9vw, 6rem);
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  .terminal {
+    margin-top: 1.6rem;
+  }
+
+  .screen {
+    height: 190px;
+    padding: 12px 12px 14px;
+  }
+
+  .screen p,
+  .prompt {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shown {
+    animation: none;
+  }
+
+  .caret,
+  .entry {
+    animation: none;
+  }
+}
+
+.sep {
+  color: #57534e;
+}
+
+/* -------------------------------- dark mode ------------------------------- */
+
+/* lift the terminal off the dark page */
+:global([data-theme="dark"]) .window {
+  border-color: #34343a;
+  background: #1a1a1e;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+:global([data-theme="dark"]) .titlebar {
+  background: #242429;
+}

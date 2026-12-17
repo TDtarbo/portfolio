@@ -16,20 +16,12 @@ module.exports = {
       'warn',
       { allowConstantExport: true },
     ],
-    // react-three-fiber passes these through to three.js objects.
-    'react/no-unknown-property': [
-      'error',
-      {
-        ignore: [
-          'position',
-          'power',
-          'args',
-          'emissive',
-          'emissiveIntensity',
-          'roughness',
-          'wireframe',
-        ],
-      },
-    ],
   },
+  overrides: [
+    {
+      // react-three-fiber elements take three.js props, not DOM attributes.
+      files: ['src/components/three/**/*.jsx'],
+      rules: { 'react/no-unknown-property': 'off' },
+    },
+  ],
 }
