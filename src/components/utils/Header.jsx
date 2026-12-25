@@ -45,6 +45,10 @@ const Header = () => {
   }, []);
 
   // Match the band of the page under the header: dark over dark sections.
+  // The page can move under the header without any scroll (the menu slides
+  // it aside, routes swap in after a transition, sections load late), so the
+  // check also runs when the DOM changes and when a CSS transition or
+  // animation ends, not only on scroll and resize.
   const [overDark, setOverDark] = useState(false);
   useEffect(() => {
     let frame = 0;
@@ -62,15 +66,24 @@ const Header = () => {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
     };
+
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.getElementById("root") ?? document.body, {
+      childList: true,
+      subtree: true,
+    });
+    const events = ["scroll", "resize", "transitionend", "animationend"];
+    events.forEach((name) =>
+      window.addEventListener(name, schedule, { passive: true }),
+    );
     check();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      events.forEach((name) => window.removeEventListener(name, schedule));
     };
-  }, [location.pathname]);
+  }, []);
 
   const mouseEnter = () => {
     cursorVariant == "default"
