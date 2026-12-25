@@ -1,0 +1,488 @@
+/* Open Sans is the app's typeface; only this page needs it. */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+
+/* Colours come from the app: its near-black backdrop photo, the blue of the
+   logo ribbon and the pink of the channel name. */
+.page {
+  --night: #04040f;
+  --glass: rgba(255, 255, 255, 0.077);
+  --edge: rgba(204, 204, 204, 0.18);
+  --blue: #3b4be0;
+  --pink: #ff66b0;
+  --text: #ffffff;
+  --muted: #b9bbd0;
+  --gutter: 150px;
+  background: var(--night);
+  color: var(--text);
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  line-height: 1.55;
+}
+.page * {
+  color: inherit;
+  font-family: "Open Sans", system-ui, sans-serif;
+}
+.page button {
+  border: 0;
+  background: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+.page :is(button, a, input):focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+.shrink {
+  transition-delay: 0.1s;
+  transform: translate3d(-35%, 0, 0);
+}
+
+.page h2 {
+  font-size: clamp(2.2rem, 4.2vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page h3 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Hero: the app's own backdrop photo */
+.hero {
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 170px var(--gutter) 110px;
+  background:
+    linear-gradient(transparent 75%, var(--night)),
+    url("../../assets/projects/vidcatch/vc005.webp") left center / cover;
+}
+.heroText {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 6%;
+  align-items: end;
+  margin-bottom: 70px;
+}
+.hero h1 {
+  font-size: clamp(3.6rem, 8.2vw, 8.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.hero h1 img {
+  display: block;
+  width: 108px;
+  height: auto;
+  margin-bottom: 28px;
+}
+.lead {
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+}
+.stack {
+  margin-top: 14px;
+  color: var(--muted);
+}
+.repoLink {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 22px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--glass);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.repoLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Walkthrough player */
+.player {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: #0d0e1b;
+  box-shadow: 0 30px 90px rgba(110, 2, 210, 0.3);
+}
+.screen {
+  position: relative;
+  background: #000;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: fade 0.35s ease;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.bigPlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.page .bigPlay {
+  background: rgba(4, 4, 15, 0.5);
+}
+.page .bigPlay:focus-visible {
+  outline-offset: -6px;
+}
+/* the logo's shape: a circle with one pointed corner */
+.bigPlay svg {
+  width: clamp(76px, 10vw, 132px);
+  padding: 2%;
+  border-radius: 50% 50% 50% 12%;
+  background: linear-gradient(160deg, #5468ff, #2c3aa8);
+  fill: #fff;
+  transition: transform 0.25s ease;
+}
+.bigPlay:hover svg {
+  transform: scale(1.08);
+}
+.controls {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 24px 8px;
+}
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.page .toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.toggle svg {
+  width: 28px;
+  fill: currentColor;
+}
+.time {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.caption {
+  margin-left: auto;
+  text-align: right;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 24px 16px;
+}
+.chapters button {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: left;
+}
+.chapters button:hover,
+.chapters button[aria-pressed="true"] {
+  color: #fff;
+}
+.track {
+  display: block;
+  overflow: hidden;
+  height: 5px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.chapters button:hover .track {
+  background: rgba(255, 255, 255, 0.4);
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  transform-origin: left;
+}
+
+/* Text sections */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding: 90px 0 130px;
+}
+.split p {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+.split p + p {
+  margin-top: 20px;
+}
+.section {
+  padding: 130px 0 0;
+}
+.heading {
+  margin-bottom: 48px;
+}
+.heading p {
+  max-width: 36em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+/* Link demo on the logo's blue */
+.band {
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 110px var(--gutter);
+  background: linear-gradient(100deg, #2b38b4, var(--blue) 60%, #4557ee);
+}
+.band .heading p {
+  color: #e4e7ff;
+}
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.samples button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+}
+.samples button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.samples button[aria-pressed="true"] {
+  background: #fff;
+  color: #1c2680;
+  font-weight: 600;
+}
+.catcher input {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border: 0;
+  border-bottom: 2px solid #fff;
+  border-radius: 5px 5px 0 0;
+  background: rgba(4, 4, 15, 0.32);
+  font-size: 1.1rem;
+}
+.catcher input::placeholder {
+  color: #ccd1ff;
+}
+.page .band :is(button, input):focus-visible {
+  outline-color: #fff;
+}
+.verdict {
+  min-height: 170px;
+  margin-top: 44px;
+}
+.link {
+  margin-bottom: 18px;
+  color: #ccd1ff;
+  font-size: clamp(1.3rem, 2.7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.link mark {
+  padding: 0.05em 0.25em;
+  border-radius: 6px;
+  background: #fff;
+  color: #1c2680;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.invalid {
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 12px 90px;
+  border-radius: 4px;
+  background: #5d0b2b;
+  font-size: 1.15rem;
+}
+
+/* The two server requests, on the app's glass panels */
+.requests {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.requests article {
+  padding: 38px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: linear-gradient(200deg, #14163a, #0d0e1f 70%);
+}
+.requests article + article {
+  background: linear-gradient(200deg, #35103f, #150b24 70%);
+}
+.trigger {
+  margin-bottom: 6px;
+  color: var(--pink);
+  font-weight: 600;
+}
+.requests ol {
+  margin-top: 26px;
+  list-style: none;
+}
+.requests li {
+  padding: 15px 0;
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+}
+.requests li b {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Formats, drawn like the app's download buttons */
+.formatSection {
+  align-items: center;
+  padding: 130px 0;
+}
+.formatSection h2 {
+  margin-bottom: 26px;
+}
+.formats {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+.formats li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 22px;
+  border: 1px dashed rgba(204, 204, 204, 0.3);
+  border-radius: 5px;
+  color: #9395ab;
+}
+.formats li span:first-child {
+  text-decoration: line-through;
+}
+.formats .kept {
+  border: 1px solid var(--edge);
+  background: rgba(160, 160, 190, 0.2);
+  color: #fff;
+}
+.formats .kept span:first-child {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.learned {
+  padding: 90px 0 120px;
+  border-top: 1px solid var(--edge);
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 30px var(--gutter);
+  border-top: 1px solid var(--edge);
+  background: #12131f;
+}
+.footer a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    --gutter: 25px;
+  }
+  .hero {
+    padding-top: 125px;
+    padding-bottom: 70px;
+  }
+  .heroText,
+  .split,
+  .requests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroText {
+    gap: 30px;
+    margin-bottom: 48px;
+  }
+  .hero h1 {
+    font-size: clamp(3.4rem, 17vw, 8rem);
+  }
+  .hero h1 img {
+    width: 84px;
+    margin-bottom: 20px;
+  }
+  .split {
+    gap: 28px;
+    padding: 50px 0 80px;
+  }
+  .band {
+    padding-block: 80px;
+  }
+  .section {
+    padding-top: 80px;
+  }
+  .formatSection,
+  .learned {
+    padding: 80px 0;
+  }
+  /* room for the floating Back button */
+  .footer {
+    padding-bottom: 90px;
+  }
+}
+@media (max-width: 720px) {
+  .controls {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 14px 4px;
+  }
+  .caption {
+    flex-basis: 100%;
+    min-height: 3.1em;
+    margin: 0;
+    text-align: left;
+  }
+  .chapters {
+    padding: 0 14px 10px;
+  }
+  .chapters button {
+    font-size: 0.82rem;
+  }
+  .requests article {
+    padding: 26px 22px;
+  }
+  .invalid {
+    width: 100%;
+    padding-inline: 20px;
+    text-align: center;
+  }
+  .formats li {
+    padding: 15px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen img {
+    animation: none;
+  }
+  .bigPlay svg {
+    transition: none;
+  }
+}

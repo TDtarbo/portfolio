@@ -3,6 +3,7 @@ import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
+import BackButton from "../../components/utils/BackButton";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
 import HeroImage from "../../assets/projects/ayuura/ah001.webp";
 import ProductImage from "../../assets/projects/ayuura/ah002.webp";
@@ -35,6 +36,7 @@ const AyurraHerbal = () => {
 
   return (
     <main className={`${isOpen ? styles.shrink : ""} ${styles.page}`}>
+      <BackButton theme="ayurra" />
       <section className={styles.hero}>
         <div className={styles.heroText}>
           <p className={styles.eyebrow}>Web project</p>

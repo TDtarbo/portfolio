@@ -3,6 +3,7 @@ import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
+import BackButton from "../../components/utils/BackButton";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
 import PackageImage from "../../assets/projects/react_alert/ra003.webp";
 import AlertImage from "../../assets/projects/react_alert/ra002.png";
@@ -49,6 +50,7 @@ const ReactAlert = () => {
 
   return (
     <main className={`${isOpen ? styles.shrink : ""} ${styles.page}`}>
+      <BackButton theme="reactAlert" />
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <p className={styles.kicker}>Open-source React package</p>

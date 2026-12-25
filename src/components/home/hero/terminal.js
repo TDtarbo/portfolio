@@ -9,15 +9,21 @@ const LINKEDIN = "https://www.linkedin.com/in/thilina-dilhan/";
 export const SUGGESTIONS = ["work", "projects", "skills", "contact"];
 
 const PROJECTS = [
-  {
-    label: "Getaway Driver — Unity car-chase game",
-    to: "/mywork/Getaway-Driver",
-  },
+  { label: "PMT — project management tool", to: "/mywork/PMT" },
+  { label: "IRIS — semantic file search CLI", to: "/mywork/Iris" },
   {
     label: "Ayurra Herbal — e-commerce storefront",
     to: "/mywork/Ayurra-Herbal",
   },
   { label: "React Alert — npm package", to: "/mywork/React-Alert" },
+  {
+    label: "Getaway Driver — Unity car-chase game",
+    to: "/mywork/Getaway-Driver",
+  },
+  { label: "LearnUP — Android study planner", to: "/mywork/LearnUP" },
+  { label: "SizeSnap — desktop image resizer", to: "/mywork/SizeSnap" },
+  { label: "VidCatch — YouTube video downloader", to: "/mywork/VidCatch" },
+  { label: "FileFlow — automatic file organizer", to: "/mywork/FileFlow" },
 ];
 
 const SKILLS =

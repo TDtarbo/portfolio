@@ -3,6 +3,7 @@ import usePageTitle from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Transition from "../../components/utils/Transitions";
+import BackButton from "../../components/utils/BackButton";
 import { MenuBtnContext } from "../../contexts/MenuBtnContext";
 import { AnimatedText } from "../../components/utils/CustomAnimatation";
 import HeaderImage from "../../assets/projects/getaway-driver/gd01.webp";
@@ -75,6 +76,7 @@ const GetawayDriver = () => {
 
   return (
     <main className={`${isOpen ? styles.shrink : ""} ${styles.projectPage}`}>
+      <BackButton theme="getaway" />
       <div className={styles.hero}>
         <div className={styles.heroCopy}>
           <motion.p

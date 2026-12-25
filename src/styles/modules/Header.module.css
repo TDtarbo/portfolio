@@ -124,6 +124,96 @@
   filter: invert(1);
 }
 
+/* dark in both menu states, so the light logo and lines never change */
+.header-wrapper-iris {
+  --primary-text: #dbe7df;
+  background: #0c1311;
+}
+
+.header-wrapper-iris .header-container {
+  border-color: #3a5147;
+}
+
+.header-wrapper-iris .logo {
+  filter: invert(1);
+}
+
+/* the app bar blue; light logo and lines in both menu states */
+.header-wrapper-learnup {
+  --primary-text: #ffffff;
+  background: #106cc0;
+}
+
+.header-wrapper-learnup .logo {
+  filter: invert(1);
+}
+
+/* the app's amber; dark logo and lines until the dark menu opens */
+.header-wrapper-sizesnap {
+  --primary-text: #252525;
+  background: #fda400;
+}
+
+.header-wrapper-sizesnap .header-container {
+  border-color: #252525;
+}
+
+.header-wrapper-sizesnap.open {
+  --primary-text: #ffffff;
+}
+
+.header-wrapper-sizesnap.open .logo {
+  filter: invert(1);
+}
+
+/* the night backdrop; light logo and lines in both menu states */
+.header-wrapper-vidcatch {
+  --primary-text: #ffffff;
+  background: #0a0a18;
+}
+
+.header-wrapper-vidcatch .header-container {
+  border-color: #3a3c5c;
+}
+
+.header-wrapper-vidcatch .logo {
+  filter: invert(1);
+}
+
+/* the artwork red; light logo and lines in both menu states */
+.header-wrapper-fileflow {
+  --primary-text: #ffffff;
+  background: #c9120e;
+}
+
+.header-wrapper-fileflow .logo {
+  filter: invert(1);
+}
+
+/* the four status columns of the board; dark logo and lines until the menu */
+.header-wrapper-pmt {
+  --primary-text: #18181b;
+  background: linear-gradient(
+    90deg,
+    #e4e4e7 25%,
+    #bedbff 25% 50%,
+    #e9d4ff 50% 75%,
+    #b9f8cf 75%
+  );
+}
+
+.header-wrapper-pmt .header-container {
+  border-color: #18181b;
+}
+
+.header-wrapper-pmt.open {
+  --primary-text: #ffffff;
+}
+
+.header-wrapper-pmt.open .logo {
+  filter: invert(1);
+}
+
 .header-wrapper-scroll-down {
   transform: translateY(-100%);
 }

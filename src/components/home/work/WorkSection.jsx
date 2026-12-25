@@ -1,12 +1,12 @@
 import styles from "./workSection.module.css";
 
-import proj01 from "../../../assets/projects/thumbnails/proj01.webp";
-import proj04 from "../../../assets/projects/thumbnails/proj04.webp";
-import proj05 from "../../../assets/projects/thumbnails/proj05.webp";
-import alertThumb from "../../../assets/projects/react_alert/ra001.webp";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { projects } from "../../../data/projects";
+
+// The grid places for the featured projects; div3 holds the introduction.
+const SLOTS = ["div1", "div2", "div4", "div5"];
 
 const WorkSection = () => {
   const ref = useRef(null);
@@ -48,54 +48,6 @@ const WorkSection = () => {
         My work
       </motion.h1>
       <div className={styles["parent"]}>
-        <div className={styles["div1"]}>
-          <div className={styles["project"]}>
-            <div className={styles["image-container"]}>
-              <img
-                loading="lazy"
-                decoding="async"
-                src={proj04}
-                className={styles["project-image"]}
-                alt="Getaway Driver: Car Chase game"
-              />
-              <Link
-                to="/mywork/Getaway-Driver"
-                className={styles["overlay-text"]}
-              >
-                View
-              </Link>
-            </div>
-            <p className={styles["project-title"]}>Getaway Driver: Car Chase</p>
-            <p className={styles["project-meta"]}>
-              Game development · Interactive experience
-            </p>
-          </div>
-        </div>
-        <div className={styles["div2"]}>
-          <div className={styles["project"]}>
-            <div className={styles["image-container"]}>
-              <img
-                loading="lazy"
-                decoding="async"
-                src={proj05}
-                className={styles["project-image"]}
-                alt="Ayurra Herbal storefront"
-              />
-              <Link
-                to="/mywork/Ayurra-Herbal"
-                className={styles["overlay-text"]}
-              >
-                View
-              </Link>
-            </div>
-            <p className={styles["project-title"]}>
-              Ayurra Herbal - E-Commerce Storefront
-            </p>
-            <p className={styles["project-meta"]}>
-              Web development · E-commerce
-            </p>
-          </div>
-        </div>
         <div className={styles["div3"]}>
           <h2 className={styles["container-header"]}>Latest Projects</h2>
           <p className={styles["container-paragraph"]}>
@@ -105,46 +57,29 @@ const WorkSection = () => {
             grow. 🌟
           </p>
         </div>
-        <div className={styles["div4"]}>
-          <div className={styles["project"]}>
-            <div className={styles["image-container"]}>
-              <img
-                loading="lazy"
-                decoding="async"
-                src={alertThumb}
-                className={styles["project-image"]}
-                alt="React Alert npm package"
-              />
-              <Link to="/mywork/React-Alert" className={styles["overlay-text"]}>
-                View
-              </Link>
+        {SLOTS.map((slot, index) => {
+          const { image, title, link, alt, meta } = projects[index];
+          return (
+            <div className={styles[slot]} key={link}>
+              <div className={styles["project"]}>
+                <div className={styles["image-container"]}>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={image}
+                    className={styles["project-image"]}
+                    alt={alt}
+                  />
+                  <Link to={link} className={styles["overlay-text"]}>
+                    View
+                  </Link>
+                </div>
+                <p className={styles["project-title"]}>{title}</p>
+                <p className={styles["project-meta"]}>{meta}</p>
+              </div>
             </div>
-            <p className={styles["project-title"]}>React Alert - NPM Package</p>
-            <p className={styles["project-meta"]}>
-              React package · Open source
-            </p>
-          </div>
-        </div>
-        <div className={styles["div5"]}>
-          <div className={styles["project"]}>
-            <div className={styles["image-container"]}>
-              <img
-                loading="lazy"
-                decoding="async"
-                src={proj01}
-                className={styles["project-image"]}
-                alt="LearnUP study planner app"
-              />
-              <div className={styles["overlay-text"]}>Available soon</div>
-            </div>
-            <p className={styles["project-title"]}>
-              LearnUP - The Study Planner App
-            </p>
-            <p className={styles["project-meta"]}>
-              Product design · Android application
-            </p>
-          </div>
-        </div>
+          );
+        })}
       </div>
       <div className={styles["section-footer"]}>
         <div className={styles["line"]}></div>

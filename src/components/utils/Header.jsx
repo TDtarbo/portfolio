@@ -11,6 +11,12 @@ const PAGE_THEMES = {
   "/mywork/Ayurra-Herbal": "header-wrapper-ayurra",
   "/mywork/Getaway-Driver": "header-wrapper-getaway",
   "/mywork/React-Alert": "header-wrapper-react-alert",
+  "/mywork/PMT": "header-wrapper-pmt",
+  "/mywork/Iris": "header-wrapper-iris",
+  "/mywork/LearnUP": "header-wrapper-learnup",
+  "/mywork/SizeSnap": "header-wrapper-sizesnap",
+  "/mywork/VidCatch": "header-wrapper-vidcatch",
+  "/mywork/FileFlow": "header-wrapper-fileflow",
 };
 
 const Header = () => {
