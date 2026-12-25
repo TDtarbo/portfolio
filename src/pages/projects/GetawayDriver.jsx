@@ -185,7 +185,7 @@ const GetawayDriver = () => {
                   src={image}
                   alt={`Getaway Driver ${label}`}
                 />
-                <figcaption>{label}</figcaption>
+                <figcaption>{label.split(" / ")[0]}</figcaption>
               </figure>
             ))}
           </motion.div>
@@ -260,7 +260,6 @@ const GetawayDriver = () => {
             >
               <img loading="lazy" decoding="async" src={image} alt={title} />
               <div>
-                <span>{number}</span>
                 <p>{title}</p>
                 <small>{hint}</small>
               </div>
@@ -278,11 +277,8 @@ const GetawayDriver = () => {
           </p>
         </div>
         <div className={styles.systemList}>
-          {systems.map((system, index) => (
-            <span key={system}>
-              <small>0{index + 1}</small>
-              {system}
-            </span>
+          {systems.map((system) => (
+            <span key={system}>{system}</span>
           ))}
         </div>
       </section>

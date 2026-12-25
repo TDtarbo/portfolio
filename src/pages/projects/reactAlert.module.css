@@ -106,7 +106,7 @@
   padding: 7px 10px;
   background: var(--accent);
   color: white;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.66rem;
   text-transform: uppercase;
 }
@@ -118,7 +118,7 @@
   padding-top: 15px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.7rem;
   text-transform: uppercase;
 }
@@ -134,12 +134,9 @@
   gap: 20px;
   align-items: baseline;
   color: var(--accent);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.72rem;
   text-transform: uppercase;
-}
-.statementLabel span {
-  color: var(--hot);
 }
 .statementCopy {
   max-width: 730px;
@@ -211,11 +208,6 @@
   text-align: left;
   cursor: pointer;
 }
-.demoControls button span {
-  color: var(--accent);
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.7rem;
-}
 .demoControls button:hover,
 .demoControls .controlActive {
   color: white;
@@ -282,7 +274,7 @@
 }
 .alertStage code {
   color: #b9b1ff;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.75rem;
 }
 .stage-scale .alertCard {
@@ -337,16 +329,8 @@
   border-top: 1px solid var(--line);
 }
 .apiList article {
-  display: grid;
-  grid-template-columns: 55px 1fr;
-  gap: 22px;
   padding: 27px 0;
   border-bottom: 1px solid var(--line);
-}
-.apiList span {
-  color: var(--hot);
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.75rem;
 }
 .apiList h3 {
   margin-bottom: 12px;
@@ -398,7 +382,7 @@
   margin-left: auto;
   color: #8c879e;
   font:
-    0.65rem "SourceCodePro-Light",
+    0.65rem "Source Code Pro",
     monospace;
 }
 .codeCard pre {
@@ -406,7 +390,7 @@
   padding: 28px;
   color: #d8d2ff;
   font:
-    0.78rem/1.8 "SourceCodePro-Light",
+    0.78rem/1.8 "Source Code Pro",
     monospace;
 }
 .screensSection {
@@ -452,12 +436,6 @@
   min-width: 145px;
   padding-left: 24px;
 }
-.screenSlot span {
-  color: var(--accent);
-  font:
-    0.75rem "SourceCodePro-Light",
-    monospace;
-}
 .screenSlot p {
   font-family: "Biotif-Bold";
   font-size: 1.3rem;
@@ -465,7 +443,7 @@
 .screenSlot small {
   color: var(--muted);
   font:
-    0.68rem "SourceCodePro-Light",
+    0.68rem "Source Code Pro",
     monospace;
   text-transform: uppercase;
 }
@@ -491,7 +469,7 @@
   border-top: 1px solid var(--line);
   color: var(--muted);
   font:
-    0.7rem "SourceCodePro-Light",
+    0.7rem "Source Code Pro",
     monospace;
   text-transform: uppercase;
 }
@@ -623,20 +601,4 @@
     gap: 20px;
     font-size: 0.6rem;
   }
-}
-
-/* -------------------------------- dark mode ------------------------------- */
-
-:global([data-theme="dark"]) .page {
-  --paper: #14131a;
-  --soft: #1c1a25;
-  --muted: #a29db3;
-  --line: rgba(236, 233, 245, 0.2);
-  --ink: #26232f; /* dark panels, lifted off the page */
-  --text: #ece9f5;
-}
-
-:global([data-theme="dark"]) .screenSlot {
-  border-color: rgba(236, 233, 245, 0.25);
-  background: linear-gradient(135deg, #1e1c28, #272433);
 }

@@ -97,7 +97,6 @@ const ReactAlert = () => {
 
       <section className={styles.statementSection}>
         <div className={styles.statementLabel}>
-          <span>01</span>
           <p>The idea</p>
         </div>
         <div className={styles.statementCopy}>
@@ -125,7 +124,7 @@ const ReactAlert = () => {
         </div>
         <div className={styles.demoLayout}>
           <div className={styles.demoControls}>
-            {animations.map((animation, index) => (
+            {animations.map((animation) => (
               <button
                 type="button"
                 className={
@@ -134,7 +133,6 @@ const ReactAlert = () => {
                 onClick={() => setActiveAnimation(animation)}
                 key={animation}
               >
-                <span>0{index + 1}</span>
                 {animation} animation
               </button>
             ))}
@@ -173,9 +171,8 @@ const ReactAlert = () => {
           </p>
         </div>
         <div className={styles.apiList}>
-          {apiRows.map(([name, description], index) => (
+          {apiRows.map(([name, description]) => (
             <article key={name}>
-              <span>0{index + 1}</span>
               <div>
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -223,11 +220,10 @@ sendAlert({
           <p>The alert states supported by the package.</p>
         </div>
         <div className={styles.screenGrid}>
-          {screenSlots.map(([image, label], index) => (
+          {screenSlots.map(([image, label]) => (
             <figure className={styles.screenSlot} key={label}>
               <img loading="lazy" decoding="async" src={image} alt={label} />
               <div>
-                <span>0{index + 1}</span>
                 <p>{label}</p>
               </div>
             </figure>

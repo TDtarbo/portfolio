@@ -65,7 +65,7 @@
   padding-top: 16px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.68rem;
   text-transform: uppercase;
 }
@@ -128,12 +128,9 @@
   gap: 22px;
   align-items: baseline;
   color: var(--gold);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.72rem;
   text-transform: uppercase;
-}
-.introLabel span {
-  color: var(--olive);
 }
 .introContent {
   max-width: 720px;
@@ -211,11 +208,6 @@
 .principles article:last-child {
   border-right: 0;
 }
-.principles b {
-  color: #d8d99e;
-  font-family: "SourceCodePro-Light", monospace;
-  font-weight: 400;
-}
 .principles h3 {
   margin: 70px 0 18px;
   color: #fff;
@@ -244,7 +236,7 @@
   gap: 18px;
   align-items: center;
   color: var(--gold);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.75rem;
   text-transform: uppercase;
 }
@@ -326,15 +318,6 @@
   background: var(--cream);
   transition: transform 0.6s ease;
 }
-.gallerySlot > span {
-  position: absolute;
-  z-index: 1;
-  top: 18px;
-  left: 18px;
-  color: var(--olive);
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.72rem;
-}
 .gallerySlot:hover,
 .gallerySlot:focus-visible {
   transform: translateY(-8px);
@@ -360,7 +343,7 @@
 }
 .gallerySlot small {
   color: #e2dfd3;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.66rem;
 }
 .architectureSection {
@@ -414,7 +397,7 @@
   padding: 30px 0 45px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.72rem;
   text-transform: uppercase;
 }
@@ -573,19 +556,4 @@
     flex-direction: column;
     gap: 18px;
   }
-}
-
-/* -------------------------------- dark mode ------------------------------- */
-
-:global([data-theme="dark"]) .page {
-  --cream: #111712;
-  --soft: #19211a;
-  --ink: #ece6da;
-  --muted: #a6b0a3;
-  --rule: rgba(236, 230, 218, 0.2);
-  --rule-strong: rgba(236, 230, 218, 0.3);
-}
-
-:global([data-theme="dark"]) :is(.heroVisual, .gallerySlot) {
-  background: #1d241e;
 }

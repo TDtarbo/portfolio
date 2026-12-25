@@ -6,6 +6,8 @@ import Transition from "../components/utils/Transitions";
 import { MenuBtnContext } from "../contexts/MenuBtnContext";
 import profilePhoto from "../assets/profile/prof_v6.webp";
 import styles from "./about.module.css";
+import ContactPanel from "../components/contact/ContactPanel";
+import { SKILLS } from "../components/home/skills/skills";
 
 const strengths = [
   [
@@ -22,15 +24,46 @@ const strengths = [
   ],
 ];
 
-const technologies = [
-  "JavaScript",
-  "React",
-  "Node.js",
-  "PHP",
-  "MySQL",
-  "Android",
-  "HTML & CSS",
-];
+// Tile sizes for the tools grid (anything not listed is a small square).
+// The cells add up to fill the grid exactly: 24 cells = 6 columns x 4 rows.
+const TOOL_SIZES = {
+  "Next.js": "big",
+  React: "wide",
+  MySQL: "tall",
+  PostgreSQL: "wide",
+  Unity: "big",
+  JavaScript: "wide",
+  Android: "wide",
+};
+
+// A mixed-size gallery of tool cards on a dark band, like the Contact section.
+const ToolsSection = () => (
+  <section className={styles.toolsSection} data-tone="dark">
+    <p className={styles.eyebrow}>Tools I use</p>
+    <ul className={styles.toolGrid}>
+      {SKILLS.map(({ title, url, icon }, index) => (
+        <motion.li
+          key={title}
+          className={styles.toolCard}
+          data-size={TOOL_SIZES[title] ?? "small"}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.4, delay: (index % 7) * 0.05 }}
+        >
+          <img
+            className={`${styles.toolLogo} ${icon ? styles.toolIcon : ""}`}
+            src={url}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <span className={styles.toolName}>{title}</span>
+        </motion.li>
+      ))}
+    </ul>
+  </section>
+);
 
 const About = () => {
   usePageTitle("About");
@@ -75,49 +108,34 @@ const About = () => {
             My goal is simple: make things that are useful, considered, and
             enjoyable to use.
           </p>
+          <Link to="/mywork" className={styles.workLink}>
+            Explore my work <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
 
-      <section className={styles.strengthsSection}>
-        <div className={styles.sectionHeader}>
-          <p className={styles.eyebrow}>What matters to me</p>
-          <p className={styles.caption}>
-            The qualities I bring to every project.
-          </p>
-        </div>
-        <div className={styles.strengths}>
-          {strengths.map(([title, description], index) => (
-            <motion.article
-              className={styles.strength}
+      <section className={styles.valuesSection}>
+        <p className={styles.eyebrow}>What matters to me</p>
+        <ul className={styles.values}>
+          {strengths.map(([title, description]) => (
+            <motion.li
+              className={styles.value}
               key={title}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6 }}
             >
-              <span>0{index + 1}</span>
-              <h2>{title}</h2>
-              <p>{description}</p>
-            </motion.article>
+              <h2 className={styles.valueTitle}>{title}.</h2>
+              <p className={styles.valueText}>{description}</p>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className={styles.toolsSection}>
-        <p className={styles.eyebrow}>Tools I use</p>
-        <div className={styles.technologyList}>
-          {technologies.map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
-        </div>
-      </section>
+      <ToolsSection />
 
-      <section className={styles.nextSection}>
-        <p className={styles.eyebrow}>Want to see what I make?</p>
-        <Link to="/mywork" className={styles.nextLink}>
-          Explore my work <span aria-hidden="true">↗</span>
-        </Link>
-      </section>
+      <ContactPanel />
     </main>
   );
 };

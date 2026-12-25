@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import AnimatedRoutes from "./components/utils/AnimatedRoutes";
 import CursorContextProvider from "./contexts/CursorContext";
 import MenuBtnContextProvider from "./contexts/MenuBtnContext";
-import ThemeContextProvider from "./contexts/ThemeContext";
 import CustomCursor from "./components/utils/CustomCursor";
 import { ReactLenis } from "lenis/react";
 import { MotionConfig } from "framer-motion";
@@ -46,15 +45,13 @@ function App() {
         ) : (
           <>
             <BrowserRouter basename={routerBasename}>
-              <ThemeContextProvider>
-                <MenuBtnContextProvider>
-                  <CursorContextProvider>
-                    <CustomCursor />
-                    <Header />
-                  </CursorContextProvider>
-                  <AnimatedRoutes />
-                </MenuBtnContextProvider>
-              </ThemeContextProvider>
+              <MenuBtnContextProvider>
+                <CursorContextProvider>
+                  <CustomCursor />
+                  <Header />
+                </CursorContextProvider>
+                <AnimatedRoutes />
+              </MenuBtnContextProvider>
             </BrowserRouter>
           </>
         )}

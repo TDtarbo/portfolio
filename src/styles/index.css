@@ -1,3 +1,4 @@
+/* Monospace accents use Source Code Pro at medium weight (no thin type). */
 @import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap");
 
 @font-face {
@@ -19,12 +20,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "SourceCodePro-Light";
-  src: url("/portfolio/fonts/SourceCodePro-Light.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   --primary: #ff6600;
   --secondary: #ff6600;
@@ -34,23 +29,29 @@
   /* page background */
   --bg: #ffffff;
   /* panels that stay dark in both themes (menu, page wipe, footer band) */
-  --panel: #222222;
-  --panel-2: #303030;
+  --panel: #1c1c1c;
+  --panel-2: #2a2a2a;
   /* the huge faint words behind sections */
   --ghost-text: rgb(236, 234, 232);
   --rule: rgba(34, 34, 34, 0.25);
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --primary-text: #ece8e2;
-  --primary-text-light: #c9c3ba;
-  --bg: #121214;
-  --panel: #1b1b1e;
-  --panel-2: #232327;
-  --ghost-text: #1c1c1f;
-  --rule: rgba(236, 232, 226, 0.2);
-  color-scheme: dark;
+/*
+ * Dark band: the page alternates light and dark sections. A section with
+ * data-tone="dark" redefines the colours for everything inside it, and
+ * stretches its background edge to edge past the page padding.
+ */
+[data-tone="dark"] {
+  --primary-text: #f2efea;
+  --primary-text-light: #b5afa6;
+  --bg: var(--panel);
+  --ghost-text: #262626;
+  --rule: rgba(242, 239, 234, 0.2);
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  background: var(--bg);
+  color: var(--primary-text);
 }
 
 * {

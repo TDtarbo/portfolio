@@ -1,0 +1,93 @@
+.list {
+  list-style: none;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* home page: three across, wrapping onto a second row */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px 40px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--primary);
+  font-family: "Biotif-Bold";
+  font-size: 0.95rem;
+}
+
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.value {
+  color: var(--primary-text);
+  font-family: "Biotif-Bold";
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease-in-out;
+}
+
+.value span {
+  display: inline-block;
+  color: var(--primary);
+  font-family: inherit;
+  transition: transform 0.3s ease-in-out;
+}
+
+.value:hover {
+  color: var(--primary);
+}
+
+.value:hover span {
+  transform: translate(3px, -3px);
+}
+
+.copy {
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--primary-text);
+  font-family: "Biotif-Bold";
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.copy:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.copy:focus-visible,
+.value:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}

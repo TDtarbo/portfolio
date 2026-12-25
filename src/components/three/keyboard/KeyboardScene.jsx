@@ -488,11 +488,10 @@ const KeyboardScene = ({
   onReady,
   onKeyClick,
   scroll,
-  theme = "light",
   ...props
 }) => {
-  // The menu is always dark; the hero follows the site theme.
-  const dark = layout === "menu" || theme === "dark";
+  // The menu sits on a dark panel; the hero on the light page.
+  const dark = layout === "menu";
   return (
     <Canvas
       camera={{ fov: 30, position: [0, 20, 16] }}
@@ -540,7 +539,6 @@ KeyboardScene.propTypes = {
   onKeyClick: PropTypes.func,
   // a ref whose .current is how far the hero has scrolled away, 0..1
   scroll: PropTypes.object,
-  theme: PropTypes.oneOf(["light", "dark"]),
 };
 
 export default KeyboardScene;

@@ -1,11 +1,10 @@
 .section {
   padding: 180px 0 0;
-  border-top: 1px solid var(--primary-text);
 }
 
 .eyebrow {
   color: var(--primary);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   margin-bottom: 45px;
 }
 
@@ -68,7 +67,7 @@
   border-top: 1px solid #555;
   background-color: var(--panel);
   color: #d7d7d7;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.85rem;
 }
 

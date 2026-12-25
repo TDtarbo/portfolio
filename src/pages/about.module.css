@@ -70,93 +70,6 @@
   margin-top: 25px;
   color: var(--primary-text-light);
 }
-.strengthsSection {
-  padding: 120px 0;
-  border-bottom: 1px solid var(--primary-text);
-}
-.sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  padding-bottom: 25px;
-  border-bottom: 1px solid var(--primary-text);
-}
-.caption {
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.9rem;
-}
-.strengths {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-.strength {
-  min-height: 270px;
-  padding: 30px 35px 30px 0;
-  border-right: 1px solid var(--primary-text);
-}
-.strength + .strength {
-  padding-left: 35px;
-}
-.strength:last-child {
-  border-right: 0;
-}
-.strength > span {
-  color: var(--primary);
-  font-family: "SourceCodePro-Light", monospace;
-}
-.strength h2 {
-  margin: 65px 0 20px;
-  font-family: "Biotif-Bold";
-  font-size: 2.2rem;
-}
-.strength p {
-  max-width: 300px;
-  font-size: 1.1rem;
-  line-height: 1.4;
-}
-.toolsSection {
-  padding: 100px 0;
-  border-bottom: 1px solid var(--primary-text);
-}
-.technologyList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 45px;
-}
-.technologyList span {
-  padding: 12px 18px;
-  border: 1px solid var(--primary-text);
-  font-size: 1rem;
-  transition:
-    color 0.3s ease-in-out,
-    background 0.3s ease-in-out;
-}
-.technologyList span:hover {
-  color: var(--bg);
-  background: var(--primary-text);
-}
-.nextSection {
-  padding: 150px 0 40px;
-}
-.nextLink {
-  display: inline-block;
-  margin-top: 45px;
-  color: var(--primary-text);
-  font-family: "Biotif-Bold";
-  font-size: clamp(2.5rem, 6vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -3px;
-  text-decoration: none;
-}
-.nextLink span {
-  color: var(--primary);
-  display: inline-block;
-  transition: transform 0.3s ease-in-out;
-}
-.nextLink:hover span {
-  transform: translate(8px, -8px);
-}
 
 @media (max-width: 1000px) {
   .hero h1 {
@@ -181,22 +94,6 @@
   .profileCopy > p:not(.eyebrow) {
     margin-inline: auto;
   }
-  .strengths {
-    display: block;
-  }
-  .strength,
-  .strength + .strength {
-    min-height: auto;
-    padding: 30px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--primary-text);
-  }
-  .strength:last-child {
-    border-bottom: 0;
-  }
-  .strength h2 {
-    margin-top: 35px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -220,20 +117,149 @@
   .profileCopy > p:not(.eyebrow) {
     font-size: 1.05rem;
   }
-  .sectionHeader {
-    display: block;
-  }
-  .caption {
-    margin-top: 20px;
-  }
-  .technologyList {
-    margin-top: 30px;
-  }
-  .technologyList span {
-    padding: 10px 13px;
-    font-size: 0.9rem;
-  }
-  .nextSection {
+}
+
+/* ------------------------------ what matters ------------------------------ */
+.valuesSection {
+  padding: 150px 0 60px;
+}
+.values {
+  margin-top: 40px;
+  list-style: none;
+}
+.value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  align-items: baseline;
+  gap: 30px;
+  /* no rules between rows: the big words and the space carry the list */
+  padding: 22px 0;
+}
+.valueTitle {
+  font-family: "Biotif-Bold";
+  font-size: clamp(3.5rem, 8vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  transition: color 0.3s ease-in-out;
+}
+.value:hover .valueTitle {
+  color: var(--primary);
+}
+.valueText {
+  color: var(--primary-text-light);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* -------------------------------- tools ---------------------------------- */
+/* a dark band (data-tone="dark"), in the Contact section's colours */
+/* runs straight into the dark Contact band below, split by a rule */
+.toolsSection {
+  margin-top: 90px;
+  padding-block: 110px 120px;
+  border-bottom: 1px solid #2e2e2e;
+}
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(120px, 11vw, 170px);
+  grid-auto-flow: dense;
+  gap: 12px;
+  margin-top: 45px;
+  list-style: none;
+}
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  border: 1px solid #2e2e2e;
+  background: linear-gradient(160deg, #171717, #0e0e0e);
+  transition:
+    border-color 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+.toolCard[data-size="wide"] {
+  grid-column: span 2;
+}
+.toolCard[data-size="tall"] {
+  grid-row: span 2;
+}
+.toolCard[data-size="big"] {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.toolCard:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+.toolLogo {
+  height: 34%;
+  max-width: 60%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.toolCard[data-size="big"] .toolLogo,
+.toolCard[data-size="tall"] .toolLogo {
+  height: 32%;
+}
+/* flat SVG marks fill their box edge to edge; inset them to match the photos */
+.toolIcon {
+  scale: 0.75;
+}
+.toolName {
+  color: #f2efea;
+  font-family: "Biotif-Bold";
+  font-size: 0.95rem;
+}
+.toolCard[data-size="big"] .toolName {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+
+/* "Explore my work", at the end of "A little context" */
+.workLink {
+  display: inline-block;
+  margin-top: 45px;
+  font-family: "Biotif-Bold";
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+.workLink span {
+  display: inline-block;
+  color: var(--primary);
+  font-family: inherit;
+  transition: transform 0.3s ease-in-out;
+}
+.workLink:hover {
+  color: var(--primary);
+}
+.workLink:hover span {
+  transform: translate(6px, -6px);
+}
+
+@media (max-width: 1000px) {
+  .valuesSection {
     padding-top: 100px;
+  }
+  .value {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .toolsSection {
+    margin-top: 60px;
+    padding-block: 80px 90px;
+  }
+  .toolGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 100px;
+    gap: 8px;
+  }
+  .toolName {
+    font-size: 0.8rem;
   }
 }

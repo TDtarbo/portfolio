@@ -5,10 +5,24 @@
   width: 100%;
   max-width: 100vw;
   overflow: hidden;
-  background: var(--bg);
+  background: #fff;
   transition:
     transform 0.5s ease-in-out,
     background-color 0.3s ease;
+}
+
+/* over a dark band of the page */
+.header-dark {
+  --primary-text: #f2efea;
+  background: #1c1c1c;
+}
+
+.header-dark::after {
+  background: #222222;
+}
+
+.header-dark .logo {
+  filter: invert(1);
 }
 
 .header-wrapper-ayurra {
@@ -20,7 +34,6 @@
 }
 
 .header-wrapper-ayurra .header-title,
-.header-wrapper-ayurra .theme-toggle,
 .header-wrapper-ayurra .hamburger-toggle span {
   color: #263c2b;
   border-color: #263c2b;
@@ -34,8 +47,7 @@
   filter: none;
 }
 
-.header-wrapper-ayurra.open .header-title,
-.header-wrapper-ayurra.open .theme-toggle {
+.header-wrapper-ayurra.open .header-title {
   color: white;
   border-color: white;
 }
@@ -57,7 +69,6 @@
 }
 
 .header-wrapper-getaway .header-title,
-.header-wrapper-getaway .theme-toggle,
 .header-wrapper-getaway .hamburger-toggle span {
   color: #292316;
   border-color: #292316;
@@ -67,8 +78,7 @@
   background-color: #292316;
 }
 
-.header-wrapper-getaway.open .header-title,
-.header-wrapper-getaway.open .theme-toggle {
+.header-wrapper-getaway.open .header-title {
   color: white;
   border-color: white;
 }
@@ -90,7 +100,6 @@
 }
 
 .header-wrapper-react-alert .header-title,
-.header-wrapper-react-alert .theme-toggle,
 .header-wrapper-react-alert .hamburger-toggle span {
   color: #201d2b;
   border-color: #201d2b;
@@ -100,8 +109,7 @@
   background-color: #201d2b;
 }
 
-.header-wrapper-react-alert.open .header-title,
-.header-wrapper-react-alert.open .theme-toggle {
+.header-wrapper-react-alert.open .header-title {
   color: white;
   border-color: white;
 }
@@ -119,7 +127,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--panel);
+  background: var(--primary-text);
   transform: translateX(100%);
   transition: transform 0.3s ease-in-out;
 }
@@ -205,65 +213,6 @@
   display: block;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--primary-text);
-  cursor: pointer;
-  transition:
-    color 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--primary);
-}
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.theme-toggle-open {
-  color: white;
-}
-
-.theme-icon {
-  display: flex;
-  color: inherit;
-  animation: spin-in 0.45s ease-out;
-}
-
-.theme-toggle svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@keyframes spin-in {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-}
-
 .hamburger-toggle {
   position: relative;
   display: flex;
@@ -337,7 +286,7 @@
   height: 100dvh;
   overflow-x: hidden;
   overflow-y: auto;
-  background: var(--panel);
+  background: var(--primary-text);
   transform: translateX(100%);
   transition: transform 0.35s ease-in-out;
 }
@@ -391,59 +340,4 @@
   .header-title {
     font-size: 0.78rem;
   }
-}
-
-/* ------------------------------- dark mode -------------------------------- */
-
-:global([data-theme="dark"]) .logo {
-  filter: invert(1);
-}
-
-/* the project pages' own dark palettes */
-:global([data-theme="dark"]) .header-wrapper-ayurra {
-  background: #111712;
-}
-
-:global([data-theme="dark"]) .header-wrapper-getaway {
-  background: #17150e;
-}
-
-:global([data-theme="dark"]) .header-wrapper-react-alert {
-  background: #14131a;
-}
-
-:global([data-theme="dark"]) .header-wrapper-ayurra .logo {
-  filter: invert(1);
-}
-
-:global([data-theme="dark"])
-  :is(
-    .header-wrapper-ayurra,
-    .header-wrapper-getaway,
-    .header-wrapper-react-alert
-  )
-  .header-container {
-  border-color: var(--primary-text);
-}
-
-:global([data-theme="dark"])
-  :is(
-    .header-wrapper-ayurra,
-    .header-wrapper-getaway,
-    .header-wrapper-react-alert
-  )
-  :is(.header-title, .theme-toggle) {
-  color: var(--primary-text);
-  border-color: var(--primary-text);
-}
-
-:global([data-theme="dark"])
-  :is(
-    .header-wrapper-ayurra,
-    .header-wrapper-getaway,
-    .header-wrapper-react-alert
-  ):not(.open)
-  .hamburger-toggle
-  span {
-  background-color: var(--primary-text);
 }

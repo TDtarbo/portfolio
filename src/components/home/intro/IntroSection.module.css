@@ -1,7 +1,25 @@
 .section {
   margin-top: 6rem;
-  padding: 5rem 0 8rem;
-  border-block: 1px solid var(--primary-text);
+  padding: 5rem 0 0; /* ends with the dark "What I do" band */
+  border-top: 1px solid var(--primary-text);
+}
+
+/* full-bleed dark band (data-tone="dark"), in the Skills section's colours */
+.whatIDo {
+  margin-top: 150px;
+  padding-block: 110px 120px;
+}
+
+/* softer rules on the dark band */
+.whatIDo .servicesHeader,
+.whatIDo .service,
+.whatIDo .service + .service {
+  border-color: #3a3a3a;
+}
+
+.whatIDo .caption,
+.whatIDo .service p {
+  color: #9a958e;
 }
 
 .eyebrow {
@@ -59,7 +77,7 @@
   padding: 5px 8px;
   color: white;
   background: rgba(34, 34, 34, 0.8);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.65rem;
 }
 
@@ -83,41 +101,10 @@
   margin-top: 25px;
   color: var(--primary-text-light);
 }
-
-.contactInfo {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 18px;
-  margin-top: 45px;
-  padding-top: 25px;
+.contact {
+  margin-top: 70px;
+  padding-top: 35px;
   border-top: 1px solid var(--primary-text);
-  font-size: 0.9rem;
-}
-
-.contactItem {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.contactItem span {
-  color: var(--primary);
-  font-family: "Biotif-Bold";
-}
-
-.contactItem p,
-.contactItem a {
-  color: var(--primary-text-light);
-  font-size: 0.85rem;
-  line-height: 1.3;
-  text-decoration: none;
-}
-
-.contactItem a:hover {
-  color: var(--primary);
 }
 
 .servicesHeader {
@@ -125,13 +112,12 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 30px;
-  margin-top: 150px;
   padding-bottom: 25px;
   border-bottom: 1px solid var(--primary-text);
 }
 
 .caption {
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.9rem;
 }
 
@@ -192,21 +178,6 @@
   transform: translate(5px, -5px);
 }
 
-@media (min-width: 1001px) and (max-width: 1300px) {
-  .contactInfo {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .contactItem {
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-}
-
 @media (max-width: 900px) {
   .introHeader {
     column-gap: 50px;
@@ -216,9 +187,12 @@
 @media (max-width: 1000px) {
   .section {
     margin-top: 10rem;
-    width: 100%;
-    margin-inline: 0;
-    padding: 5rem 0;
+    padding: 5rem 0 0;
+  }
+
+  .whatIDo {
+    margin-top: 90px;
+    padding-block: 80px 70px;
   }
 
   .introHeader {
@@ -249,32 +223,8 @@
     padding: 25px 0 0;
     text-align: center;
   }
-
-  .contactInfo {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    overflow: visible;
-  }
-
-  .contactItem {
-    justify-content: space-between;
-    align-items: baseline;
-    width: 100%;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .contactItem p,
-  .contactItem a {
-    text-align: left;
-  }
-
   .servicesHeader {
     display: block;
-    width: 100%;
-    margin-inline: 0;
-    margin-top: 90px;
   }
 
   .caption {
@@ -283,8 +233,6 @@
 
   .services {
     display: block;
-    width: 100%;
-    margin-inline: 0;
   }
 
   .service,
@@ -307,15 +255,5 @@
     right: 0;
     top: 30px;
     bottom: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .contactInfo {
-    overflow: visible;
-  }
-
-  .contactItem {
-    flex: 0 1 auto;
   }
 }

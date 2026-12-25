@@ -1,5 +1,9 @@
 .container {
   margin-block: 50px;
+  /* full width, so the moving title runs edge to edge; content keeps the
+     page gutter through the matching padding */
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
   position: relative;
   overflow-x: clip;
 }
@@ -10,7 +14,8 @@
   font-size: 22rem;
   white-space: nowrap;
   font-weight: 600;
-  color: var(--ghost-text);
+  /* the light-page twin of the grey "Skills" title */
+  color: #cbc6bf;
   z-index: -1;
 }
 
@@ -91,7 +96,7 @@
 
 .project-meta {
   color: var(--primary-text-light);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.8rem;
   margin-top: 8px;
 }
@@ -250,7 +255,7 @@
 
 @media (max-width: 1000px) {
   .container {
-    margin: 80px 0 50px;
+    margin-block: 80px 50px;
   }
 
   .title {

@@ -12,7 +12,6 @@ import { useMotionValueEvent, useScroll } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./HeroSection.module.css";
 import { MenuBtnContext } from "../../../contexts/MenuBtnContext";
-import { ThemeContext } from "../../../contexts/ThemeContext";
 import { SUGGESTIONS, runCommand, suggest } from "./terminal";
 import { playKey, unlockSound } from "./keySound";
 
@@ -52,7 +51,6 @@ const HeroSection = () => {
   const letterRefs = useRef([]);
   const navigate = useNavigate();
   const { isOpen } = useContext(MenuBtnContext);
-  const { theme, setTheme } = useContext(ThemeContext);
 
   const [api, setApi] = useState(null);
   const apiRef = useRef(null);
@@ -135,11 +133,19 @@ const HeroSection = () => {
         { transform: at(mx, my, 0.6), opacity: 1, offset: 0.45 },
         { transform: at(tx, ty, 1), opacity: 1 },
       ],
-      { duration, easing: "cubic-bezier(0.3, 0.7, 0.25, 1)" },
+      {
+        duration,
+        easing: "cubic-bezier(0.3, 0.7, 0.25, 1)",
+        fill: "forwards",
+      },
     );
     animation.onfinish = () => {
-      el.remove();
       done?.();
+      // Hold the flyer in place until the real letter has been painted
+      // under it, so there is never a frame with neither (that flickered).
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => setTimeout(() => el.remove(), 50)),
+      );
     };
   }, []);
 
@@ -147,8 +153,6 @@ const HeroSection = () => {
   // hot reload can never hide the title again.
   const [shownLetters, setShownLetters] = useState(() => new Set());
   const reveal = (index) => setShownLetters((set) => new Set(set).add(index));
-  const revealAll = () =>
-    setShownLetters(new Set(Array.from(TITLE, (_, i) => i)));
 
   /* --------------------------- intro: type the title -------------------------- */
 
@@ -158,12 +162,10 @@ const HeroSection = () => {
 
     // No 3D (slow load, no WebGL) or reduced motion: just show the title.
     const fallback = setTimeout(() => {
-      revealAll();
       setPhase("ready");
     }, 3500);
     timers.push(fallback);
     if (prefersReducedMotion) {
-      revealAll();
       setPhase("ready");
       return () => timers.forEach(clearTimeout);
     }
@@ -189,7 +191,7 @@ const HeroSection = () => {
               },
               {
                 size: rect ? parseFloat(getComputedStyle(target).fontSize) : 64,
-                // the letter's own colour, so it matches the light/dark theme
+                // the letter's own colour, so it matches the section it lands in
                 color: target ? getComputedStyle(target).color : "#ff6600",
                 duration: 700,
               },
@@ -233,12 +235,10 @@ const HeroSection = () => {
     );
     if (action?.type === "navigate") {
       setTimeout(() => navigate(action.to), 700);
-    } else if (action?.type === "theme") {
-      setTheme(action.value ?? (theme === "dark" ? "light" : "dark"));
     } else if (action?.type === "open") {
       window.open(action.href, "_blank", "noopener,noreferrer");
     }
-  }, [navigate, theme, setTheme]);
+  }, [navigate]);
 
   // Fill the prompt in one go (completion, history), pressing each new key.
   const replaceTyped = useCallback((value) => {
@@ -414,7 +414,6 @@ const HeroSection = () => {
             onReady={handleReady}
             onKeyClick={handleKeyClick}
             scroll={scrollRef}
-            theme={theme}
           />
         </Suspense>
       </div>
@@ -431,8 +430,12 @@ const HeroSection = () => {
                     className={[
                       styles.letter,
                       ACCENT_INDEXES.has(index) && styles.accent,
-                      (phase === "ready" || shownLetters.has(index)) &&
-                        styles.shown,
+                      // landed by a flying letter: appear in place, no motion
+                      shownLetters.has(index) && styles.shown,
+                      // no 3D: fade the whole title in instead
+                      phase === "ready" &&
+                        !shownLetters.has(index) &&
+                        styles.fadeIn,
                     ]
                       .filter(Boolean)
                       .join(" ")}

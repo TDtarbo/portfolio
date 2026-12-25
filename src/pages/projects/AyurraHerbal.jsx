@@ -71,7 +71,6 @@ const AyurraHerbal = () => {
 
       <section className={styles.introSection}>
         <div className={styles.introLabel}>
-          <span>01</span>
           <p>About the project</p>
         </div>
         <div className={styles.introContent}>
@@ -111,7 +110,6 @@ const AyurraHerbal = () => {
         </div>
         <div className={styles.principles}>
           <article>
-            <b>01</b>
             <h3>Find products quickly</h3>
             <p>
               Customers can use categories, featured products, ratings, reviews,
@@ -119,7 +117,6 @@ const AyurraHerbal = () => {
             </p>
           </article>
           <article>
-            <b>02</b>
             <h3>Order without an account</h3>
             <p>
               Customers do not need to sign up. Their cart stays after a
@@ -127,7 +124,6 @@ const AyurraHerbal = () => {
             </p>
           </article>
           <article>
-            <b>03</b>
             <h3>Manage orders easily</h3>
             <p>
               Orders, contact messages, and newsletter emails are saved in
@@ -148,23 +144,23 @@ const AyurraHerbal = () => {
         </div>
         <div className={styles.flow}>
           <span>
-            01 <strong>Browse products</strong>
+            <strong>Browse products</strong>
           </span>
           <i>→</i>
           <span>
-            02 <strong>View details</strong>
+            <strong>View details</strong>
           </span>
           <i>→</i>
           <span>
-            03 <strong>Add to cart</strong>
+            <strong>Add to cart</strong>
           </span>
           <i>→</i>
           <span>
-            04 <strong>Fill checkout</strong>
+            <strong>Fill checkout</strong>
           </span>
           <i>→</i>
           <span>
-            05 <strong>Get invoice</strong>
+            <strong>Get invoice</strong>
           </span>
         </div>
       </section>
@@ -185,7 +181,6 @@ const AyurraHerbal = () => {
               src={activeScreenData[0]}
               alt={activeScreenData[1]}
             />
-            <span>0{activeScreen + 1}</span>
             <figcaption>
               <strong>{activeScreenData[1]}</strong>
               <small>{activeScreenData[2]}</small>
@@ -213,7 +208,6 @@ const AyurraHerbal = () => {
                     src={image}
                     alt={title}
                   />
-                  <span>0{index + 1}</span>
                   <figcaption>
                     <strong>{title}</strong>
                     <small>{hint}</small>

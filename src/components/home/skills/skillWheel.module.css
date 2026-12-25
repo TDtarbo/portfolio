@@ -1,0 +1,139 @@
+/* Tall track: the stage stays pinned while it scrolls by. */
+.track {
+  position: relative;
+  height: 320vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---------------------------- left: the words ---------------------------- */
+
+.copy {
+  position: relative;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 90px 150px;
+  pointer-events: none;
+}
+
+.title {
+  color: rgb(80, 80, 80);
+  font-family: "Biotif-Regular";
+  font-size: clamp(5rem, 14vw, 15rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.caption {
+  margin: 16px 0 0 0.3rem;
+  color: #9a958e;
+  font-family: "Biotif-Regular";
+  font-size: clamp(1.3rem, 2.3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: clamp(40px, 9vh, 110px);
+}
+
+.name {
+  color: #f2efea;
+  font-family: "Biotif-Bold";
+  font-size: clamp(3rem, 7vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  animation: swap 0.45s ease-out;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+
+/* ---------------------------- right: the wheel --------------------------- */
+
+.wheel {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  --size: clamp(140px, 18vw, 270px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12%;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #171717, #0e0e0e);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  will-change: transform, opacity;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card[data-front="true"] {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 1px var(--primary),
+    0 25px 60px -25px rgba(255, 102, 0, 0.55);
+}
+
+.logo {
+  width: 48%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* flat SVG marks fill their box edge to edge; inset them to match the photos */
+.icon {
+  scale: 0.72;
+}
+
+.cardName {
+  color: #f2efea;
+  font-size: clamp(0.75rem, 1vw, 1rem);
+}
+
+@media (max-width: 1000px) {
+  .track {
+    height: 260vh;
+  }
+
+  .copy {
+    justify-content: flex-start;
+    padding: 80px 25px 7vh;
+  }
+
+  /* phones: heading at the top, the current skill at the bottom, the wheel
+     free in between */
+  .current {
+    margin-top: auto;
+  }
+}

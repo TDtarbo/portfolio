@@ -1,28 +1,8 @@
-.outer-container {
-  background-color: var(--panel);
-  margin-inline: -150px;
+/* Full-bleed dark band (data-tone="dark" stretches it edge to edge). */
+.section {
+  padding-inline: 0; /* the pinned stage lines itself up with the page */
 }
 
-.inner-container {
-  padding: 0 150px 100px 150px;
-}
-
-@media (max-width: 1000px) {
-  .outer-container {
-    margin-inline: -25px;
-  }
-
-  .inner-container {
-    padding: 0 25px 70px;
-  }
-}
-
-@media (min-width: 801px) and (max-width: 1000px) {
-  .outer-container {
-    margin-inline: -150px;
-  }
-
-  .inner-container {
-    padding-inline: 150px;
-  }
+.section[data-tone="dark"] {
+  padding-inline: 0;
 }

@@ -61,19 +61,20 @@
 
 .shown {
   opacity: 1;
-  animation: land 0.35s ease-out;
+}
+
+.fadeIn {
+  opacity: 1;
+  animation: fade-in 0.6s ease-out;
 }
 
 .accent {
   color: var(--primary);
 }
 
-@keyframes land {
+@keyframes fade-in {
   from {
-    transform: scale(1.12) translateY(-4%);
-  }
-  to {
-    transform: none;
+    opacity: 0;
   }
 }
 
@@ -101,7 +102,7 @@
   width: 100%;
   max-width: 760px;
   margin-top: 1.2rem;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -386,19 +387,4 @@
 
 .sep {
   color: #57534e;
-}
-
-/* -------------------------------- dark mode ------------------------------- */
-
-/* lift the terminal off the dark page */
-:global([data-theme="dark"]) .window {
-  border-color: #34343a;
-  background: #1a1a1e;
-  box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-}
-
-:global([data-theme="dark"]) .titlebar {
-  background: #242429;
 }

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import styles from "./IntroSection.module.css";
+import ContactLinks from "../../contact/ContactLinks";
 import Profile_Photo from "../../../assets/profile/prof_v6.webp";
 
 const services = [
@@ -53,65 +54,40 @@ function IntroSection() {
         </div>
       </div>
 
-      <div id="contact" className={styles.contactInfo}>
-        <div className={styles.contactItem}>
-          <span>GitHub</span>
-          <a href="https://github.com/tdtarbo" target="_blank" rel="noreferrer">
-            github.com/tdtarbo ↗
-          </a>
-        </div>
-        <div className={styles.contactItem}>
-          <span>LinkedIn</span>
-
-          <a
-            href="https://www.linkedin.com/in/thilina-dilhan/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Thilina Dilhan ↗
-          </a>
-        </div>
-        <div className={styles.contactItem}>
-          <span>Email</span>
-          <a href="mailto:thilinadilhanw@gmail.com">thilinadilhanw@gmail.com</a>
-        </div>
-        <div className={styles.contactItem}>
-          <span>Phone</span>
-          <p>(+94) 76 620 3335</p>
-        </div>
-        <div className={styles.contactItem}>
-          <span>Location</span>
-          <p>Badulla, Sri Lanka</p>
-        </div>
+      <div className={styles.contact}>
+        <ContactLinks layout="row" id="contact" />
       </div>
 
-      <div className={styles.servicesHeader}>
-        <p className={styles.eyebrow}>What I do</p>
-        <p className={styles.caption}>
-          A few ways I can help bring an idea to life.
-        </p>
-      </div>
+      {/* "What I do" sits on a dark band, like the Skills section */}
+      <div className={styles.whatIDo} data-tone="dark">
+        <div className={styles.servicesHeader}>
+          <p className={styles.eyebrow}>What I do</p>
+          <p className={styles.caption}>
+            A few ways I can help bring an idea to life.
+          </p>
+        </div>
 
-      <div className={styles.services}>
-        {services.map(([title, description], index) => (
-          <motion.article
-            className={styles.service}
-            key={title}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            custom={index}
-          >
-            <div className={styles.serviceContent}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
-            <span className={styles.arrow} aria-hidden="true">
-              ↗
-            </span>
-          </motion.article>
-        ))}
+        <div className={styles.services}>
+          {services.map(([title, description], index) => (
+            <motion.article
+              className={styles.service}
+              key={title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              custom={index}
+            >
+              <div className={styles.serviceContent}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">
+                ↗
+              </span>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

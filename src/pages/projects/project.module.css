@@ -35,7 +35,7 @@
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
   color: var(--muted);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
   padding: 8px 11px;
   background: var(--accent);
   color: white;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.68rem;
   text-transform: uppercase;
 }
@@ -204,7 +204,7 @@
 }
 .sectionNote {
   color: var(--muted);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.9rem;
 }
 .featureGrid {
@@ -241,7 +241,7 @@
   padding: 7px 10px;
   color: #fff;
   background: #222222;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.68rem;
   text-transform: uppercase;
 }
@@ -286,7 +286,7 @@
 }
 .featureNumber {
   color: var(--accent);
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.8rem;
 }
 .featureCard h3 {
@@ -409,13 +409,6 @@
   opacity: 0.95;
   transform: scale(1.04);
 }
-.imageSlot span {
-  display: block;
-  color: var(--accent);
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.75rem;
-  margin-bottom: 45px;
-}
 .imageSlot p {
   font-family: "Biotif-Bold";
   font-size: 1.35rem;
@@ -423,7 +416,7 @@
 }
 .imageSlot small {
   color: #d9c98b;
-  font-family: "SourceCodePro-Light", monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.7rem;
 }
 .systemsSection {
@@ -456,11 +449,6 @@
   border-bottom: 1px solid #62552b;
   padding: 19px 0;
   font-size: 1.2rem;
-}
-.systemList small {
-  color: var(--accent);
-  font-family: "SourceCodePro-Light", monospace;
-  font-size: 0.7rem;
 }
 .reflectionSection {
   padding: 190px 0 180px;
@@ -636,14 +624,4 @@
   .reflectionGrid {
     margin-top: 55px;
   }
-}
-
-/* -------------------------------- dark mode ------------------------------- */
-
-:global([data-theme="dark"]) .projectPage {
-  --paper: #17150e;
-  --muted: #b8aa7f;
-  --line: rgba(255, 248, 216, 0.2);
-  --ink: #2a2518; /* dark panels, lifted off the page */
-  --text: #f3ecd2;
 }

@@ -33,7 +33,6 @@ export const COMMANDS = [
   "github",
   "linkedin",
   "whoami",
-  "theme",
   "clear",
   "help",
 ];
@@ -146,31 +145,6 @@ export const runCommand = (input) => {
             text: "thilina — software engineering undergraduate & full-stack developer",
           },
         ],
-      };
-    case "theme": {
-      const arg = raw.toLowerCase().split(/\s+/)[1];
-      if (arg && arg !== "dark" && arg !== "light") {
-        return {
-          lines: [{ text: "usage: theme [dark|light]", tone: "error" }],
-        };
-      }
-      return {
-        lines: [
-          {
-            text: arg
-              ? `→ switching to ${arg} mode`
-              : "→ toggling the lights 💡",
-            tone: "ok",
-          },
-        ],
-        action: { type: "theme", value: arg },
-      };
-    }
-    case "dark":
-    case "light":
-      return {
-        lines: [{ text: `→ switching to ${first} mode`, tone: "ok" }],
-        action: { type: "theme", value: first },
       };
     case "clear":
       return { lines: [], action: { type: "clear" } };
