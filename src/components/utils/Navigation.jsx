@@ -75,13 +75,13 @@ const Navigation = ({ mouseClick, mouseLeave, isOpen }) => {
             </Link>
           </motion.li>
           <motion.li variants={variants}>
-            <Link onClick={handleClick} to="/about">
-              About
+            <Link onClick={handleClick} to="/mywork">
+              My Work
             </Link>
           </motion.li>
           <motion.li variants={variants}>
-            <Link onClick={handleClick} to="/mywork">
-              My Work
+            <Link onClick={handleClick} to="/about">
+              About
             </Link>
           </motion.li>
         </motion.ul>
