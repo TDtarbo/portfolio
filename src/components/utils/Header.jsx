@@ -124,18 +124,6 @@ const Header = () => {
 
   return (
     <>
-      <div
-        className={`
-          ${styles.overlay} 
-          ${isOpen ? styles["overlay-open"] : ""}`}
-      >
-        <Navigation
-          mouseClick={handleToggle}
-          mouseLeave={mouseLeave}
-          isOpen={isOpen}
-        />
-      </div>
-
       <header
         className={`
           ${styles["header-wrapper"]} 
@@ -143,12 +131,26 @@ const Header = () => {
           ${overDark && !pageTheme ? styles["header-dark"] : ""}
           ${isOpen ? styles.open : ""}
           ${
-            scrollDirection === "down"
+            scrollDirection === "down" && !isOpen
               ? styles["header-wrapper-scroll-down"]
               : ""
           }
           `}
       >
+        {/* The menu panel lives inside the header, under the bar's content,
+            so one dark surface slides across both the bar and the page. */}
+        <div
+          className={`
+            ${styles.overlay}
+            ${isOpen ? styles["overlay-open"] : ""}`}
+        >
+          <Navigation
+            mouseClick={handleToggle}
+            mouseLeave={mouseLeave}
+            isOpen={isOpen}
+          />
+        </div>
+
         <div
           className={`
             ${styles["header-container"]} 
